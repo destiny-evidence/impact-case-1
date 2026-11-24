@@ -6,6 +6,7 @@ data/private/
 .mypy_cache/
 .conf/
 *.env
+/claude_planning_sessions
 CLAUDE.md
 .venv/
 .vscode/
