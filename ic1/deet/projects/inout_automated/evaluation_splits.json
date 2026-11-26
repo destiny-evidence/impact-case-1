@@ -1,5 +1,5 @@
 {
-  "current_stage": "test",
+  "current_stage": "development",
   "development_ids": [
     582288464,
     2881444016,
@@ -1004,5 +1004,5 @@
     2711,
     3682
   ],
-  "validation_run_id": "2026-09-03_18-34-59_VALIDATION"
+  "validation_run_id": ""
 }

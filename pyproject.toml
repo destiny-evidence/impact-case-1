@@ -24,7 +24,7 @@ classify = [
     "scikit-learn>=1.6",
 ]
 deet = [
-    "destiny-deet[semantic]",
+    "destiny-deet[semantic,dspy]",
 ]
 #nacsos = [
 #    "nacsos_data[utils,scripts]",

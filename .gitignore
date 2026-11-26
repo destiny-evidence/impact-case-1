@@ -2,12 +2,14 @@
 __pycache__
 build/
 data/private/
+ic1/deet/projects/inout_automated/metric_replay
 *.egg-info
 .mypy_cache/
 .conf/
 *.env
 /claude_planning_sessions
 CLAUDE.md
+.claude/
 .venv/
 .vscode/
 Documents/
