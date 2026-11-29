@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - run: npm install -g mystmd
       # Typst renders the combined PDF without a LaTeX toolchain.
       - uses: typst-community/setup-typst@v4
