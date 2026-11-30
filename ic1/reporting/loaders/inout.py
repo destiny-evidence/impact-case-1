@@ -478,8 +478,8 @@ class _Systems(TypedDict):
     # Each filtering model's own pass decision, keyed 'ML filter' and 'ML filter (crowd)'.
     filters: dict[str, np.ndarray]
     llm_cost_doc: float
-    # (system label, family, mode, y_pred, fraction hitting the LLM)
-    systems: list[tuple[str, str, str | None, np.ndarray, float]]
+    # (system label, family, ML trained with crowd labels, mode, y_pred, fraction hitting the LLM)
+    systems: list[tuple[str, str, bool, str | None, np.ndarray, float]]
 
 
 def _inout_systems(
@@ -533,26 +533,26 @@ def _inout_systems(
     prop_pass = float(filt_pass.mean())  # cascade: LLM runs on forwarded docs
     prop_reject = 1.0 - float(ml_pred.mean())  # OR: LLM runs on ML's rejects only
 
-    systems: list[tuple[str, str, str | None, np.ndarray, float]] = []
+    systems: list[tuple[str, str, bool, str | None, np.ndarray, float]] = []
     for m in llm_inc:
-        systems.append((f'LLM only ({m})', 'LLM only', m, llm_inc[m], 1.0))
-    systems.append(('ML only', 'ML only', None, ml_pred, 0.0))
+        systems.append((f'LLM only ({m})', 'LLM only', False, m, llm_inc[m], 1.0))
+    systems.append(('ML only', 'ML only', False, None, ml_pred, 0.0))
     if has_crowd:
-        systems.append(('ML only (crowd)', 'ML (crowd)', None, ml_pred_crowd, 0.0))
+        systems.append(('ML only (crowd)', 'ML only', True, None, ml_pred_crowd, 0.0))
     prop_pass_crowd = float(crowd_pass.mean()) if has_crowd else 0.0
     for m in llm_inc:
-        systems.append((f'ML → LLM ({m})', 'ML → LLM', m, filt_pass & llm_inc[m], prop_pass))
+        systems.append((f'ML → LLM ({m})', 'ML → LLM', False, m, filt_pass & llm_inc[m], prop_pass))
         if has_crowd:
-            systems.append((f'ML → LLM ({m}, crowd)', 'ML (crowd)', m, crowd_pass & llm_inc[m], prop_pass_crowd))
+            systems.append((f'ML → LLM ({m}, crowd)', 'ML → LLM', True, m, crowd_pass & llm_inc[m], prop_pass_crowd))
     # OR-ensemble: include if ML *or* the LLM includes. Uses the balanced ml_only
     # model (OR-ing with the high-recall filter would collapse precision). The
     # prediction equals a full OR, but you only need the LLM on docs ML rejected —
     # ML's accepts are already positive — so it costs prop_reject, not the full run.
     prop_reject_crowd = 1.0 - float(ml_pred_crowd.mean()) if has_crowd else 0.0
     for m in llm_inc:
-        systems.append((f'ML or LLM ({m})', 'ML or LLM', m, ml_pred | llm_inc[m], prop_reject))
+        systems.append((f'ML or LLM ({m})', 'ML or LLM', False, m, ml_pred | llm_inc[m], prop_reject))
         if has_crowd:
-            systems.append((f'ML or LLM ({m}, crowd)', 'ML (crowd)', m, ml_pred_crowd | llm_inc[m], prop_reject_crowd))
+            systems.append((f'ML or LLM ({m}, crowd)', 'ML or LLM', True, m, ml_pred_crowd | llm_inc[m], prop_reject_crowd))
 
     filters = {'ML filter': filt_pass}
     if has_crowd:
@@ -589,25 +589,26 @@ def load_inout_comparison(
                           on the passed docs.
 
     When crowd-trained predictions exist under ``crowd_model_dir`` (default
-    ``data/models/inout_crowd/results/model``), extra family ``ML (crowd)``
-    rows mirror the ML-only system and every cascade and OR-ensemble operating
+    ``data/models/inout_crowd/results/model``), extra rows with ``crowd`` True
+    mirror the ML-only system and every cascade and OR-ensemble operating
     point, substituting the crowd models' probabilities and thresholds.
 
     Intervals use the same Dirichlet-multinomial confusion-matrix posterior as
     ``classify``'s finalise (``posterior_metric_summaries``). Cost is the LLM
     run's recorded USD/doc extrapolated to ``corpus_size``; the cascade pays it
     only on the fraction the filter forwards, ML-only is ~free. Columns include
-    ``system``, ``family``, ``mode``, the four point metrics, ``*_lo``/``*_hi``
+    ``system``, ``family``, ``crowd``, ``mode``, the four point metrics, ``*_lo``/``*_hi``
     HDIs, ``prop_to_llm`` and ``corpus_cost``.
     """
     s = _inout_systems(llm_run, ml_model_dir, crowd_model_dir)
     yt, llm_cost_doc = s['gold'], s['llm_cost_doc']
     rows = []
-    for name, family, mode, yp, to_llm in s['systems']:
+    for name, family, crowd, mode, yp, to_llm in s['systems']:
         rows.append(
             {
                 'system': name,
                 'family': family,
+                'crowd': crowd,
                 'mode': mode,
                 'n': len(yt),
                 **_point(yt, yp),
@@ -634,6 +635,6 @@ def load_inout_predictions(
     """
     s = _inout_systems(llm_run, ml_model_dir, crowd_model_dir)
     cols = {'external_id': s['external_id'], 'gold': s['gold']}
-    cols |= {name: yp for name, _, _, yp, _ in s['systems']}
+    cols |= {name: yp for name, _, _, _, yp, _ in s['systems']}
     cols |= s['filters']
     return pd.DataFrame(cols)

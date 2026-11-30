@@ -237,7 +237,22 @@ def plot_taxonomy_cost_performance(
 
 # System families encoded as marker shape; operating point as colour (MODE_COLORS).
 # ML-only has no operating point, so it gets a neutral grey.
-_FAMILY_MARKERS = {'LLM only': 'o', 'ML only': 'D', 'ML → LLM': 's', 'ML or LLM': '^', 'ML (crowd)': 'P'}
+_FAMILY_MARKERS = {'LLM only': 'o', 'ML only': 'D', 'ML → LLM': 's', 'ML or LLM': '^'}
+_CROWD_LABEL = 'crowd-trained ML'
+
+
+def _crowd_handles(df: pd.DataFrame, color: str, markersize: float) -> list[Line2D]:
+    """Legend entry for the hollow markers of crowd-trained ML systems, empty when ``df`` has none."""
+    if not df['crowd'].any():
+        return []
+    return [Line2D([0], [0], marker='o', color=color, markerfacecolor='white', linestyle='none', markersize=markersize, label=_CROWD_LABEL)]
+
+
+def _system_scatter_style(color: str, crowd: bool, linewidth: float) -> tuple[str, str, float]:
+    """Face colour, edge colour and edge width of a system marker; crowd-trained ML is hollow and edged in ``color``."""
+    return ('white', color, 2 * linewidth) if crowd else (color, 'black', linewidth)
+
+
 _NO_MODE_COLOR = '#7f7f7f'
 
 
@@ -278,20 +293,23 @@ def plot_comparison(
                 elinewidth=2.0,
                 capsize=3.5,
                 markersize=9,
+                markerfacecolor='white' if r['crowd'] else color,
+                markeredgewidth=2.0,
                 zorder=3,
             )
     ax.set_yticks(yticks)
     ax.set_yticklabels(yticklabels, fontsize=16)
     ax.tick_params(axis='x', labelsize=13)
     ax.invert_yaxis()
-    ax.set_xlim(0, 1)
+    # Past 1 so that markers at a score of 1 are drawn whole.
+    ax.set_xlim(0, 1.02)
     ax.set_xlabel('score (95% HDI)', fontsize=15)
     ax.set_title(title or 'In/out screen — system comparison on held-out test', fontsize=17)
 
     mode_handles = [Line2D([0], [0], marker='o', color=c, linestyle='none', markersize=11, label=m) for m, c in MODE_COLORS.items() if (df['mode'] == m).any()]
     family_handles = [
         Line2D([0], [0], marker=mk, color='#333333', linestyle='none', markersize=11, label=f) for f, mk in _FAMILY_MARKERS.items() if (df['family'] == f).any()
-    ]
+    ] + _crowd_handles(df, '#333333', 11)
     fig.legend(handles=mode_handles, title='Operating point', loc='outside right upper', fontsize=13, title_fontsize=13)
     fig.legend(handles=family_handles, title='System', loc='outside right lower', fontsize=13, title_fontsize=13)
     return fig
@@ -976,7 +994,8 @@ def plot_coder_model_pr(
     for _, r in comparison.iterrows():
         color = MODE_COLORS.get(r['mode'], _NO_MODE_COLOR)
         marker = _FAMILY_MARKERS.get(r['family'], 'o')
-        ax.scatter(r['recall'], r['precision'], marker=marker, s=150, facecolors=color, edgecolors='black', linewidths=1.0, zorder=6)
+        face, edge, lw = _system_scatter_style(color, r['crowd'], 1.0)
+        ax.scatter(r['recall'], r['precision'], marker=marker, s=150, zorder=6, facecolors=face, edgecolors=edge, linewidths=lw)
 
     ax.set_xlim(-0.03, 1.03)
     ax.set_ylim(-0.03, 1.05)
@@ -995,7 +1014,10 @@ def plot_coder_model_pr(
         Line2D([0], [0], marker=mk, color='#555555', linestyle='none', markersize=8, label=f)
         for f, mk in _FAMILY_MARKERS.items()
         if (comparison['family'] == f).any()
-    ] + [Line2D([0], [0], marker='s', color=c, linestyle='none', markersize=8, label=m) for m, c in MODE_COLORS.items() if (comparison['mode'] == m).any()]
+    ] + _crowd_handles(comparison, '#555555', 8)
+    system_handles += [
+        Line2D([0], [0], marker='s', color=c, linestyle='none', markersize=8, label=m) for m, c in MODE_COLORS.items() if (comparison['mode'] == m).any()
+    ]
     leg1 = fig.legend(handles=human_handles, loc='outside right upper', fontsize=8, title='Humans (& contours)')
     fig.add_artist(leg1)  # else the second fig.legend replaces this one
     fig.legend(handles=system_handles, loc='outside right lower', fontsize=8, title='Systems\n(shape = method,\ncolour = operating point)')
@@ -1050,7 +1072,8 @@ def plot_crowd_pr(
         for _, r in comparison.iterrows():
             color = MODE_COLORS.get(r['mode'], _NO_MODE_COLOR)
             marker = _FAMILY_MARKERS.get(r['family'], 'o')
-            ax.scatter(r['recall'], r['precision'], marker=marker, s=110, facecolors=color, edgecolors='black', linewidths=0.7, alpha=0.45, zorder=5)
+            face, edge, lw = _system_scatter_style(color, r['crowd'], 0.7)
+            ax.scatter(r['recall'], r['precision'], marker=marker, s=110, alpha=0.45, zorder=5, facecolors=face, edgecolors=edge, linewidths=lw)
 
     if screeners is not None:
         for flag, face in ((True, _CROWD_COLOR), (False, 'white')):
@@ -1093,7 +1116,7 @@ def plot_crowd_pr(
             Line2D([0], [0], marker=mk, color='#777777', linestyle='none', markersize=8, label=f)
             for f, mk in _FAMILY_MARKERS.items()
             if (comparison['family'] == f).any()
-        ]
+        ] + _crowd_handles(comparison, '#777777', 8)
     if screeners is not None:
         handles += [
             Line2D([0], [0], marker='o', color=_CROWD_COLOR, linestyle='none', alpha=0.55, markersize=8, markerfacecolor=face, label=label)
