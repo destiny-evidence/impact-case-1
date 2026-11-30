@@ -1,0 +1,36 @@
+name: CI
+
+# Builds the docs site for every PR, every push to main and every v* tag, each at
+# its versioned BASE_URL (/impact-case-1/<pr-n|main|tag>), and uploads it as the
+# `docs` artifact. Tag builds also attach docs.zip to a GitHub Release, which keeps
+# that version on the site permanently. publish.yml deploys the assembled site.
+#
+# Figures, tables and docs/values.json are generated locally and committed, so
+# the build needs no data. Pages quote values with {eval}, which mystmd
+# evaluates in a Python kernel from the `docs` dependency group.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  docs:
+    uses: DiamondLightSource/myst-version-switcher-plugin/.github/workflows/docs.yml@93a04a75ed5a93a51978d88d821f88870bd2f05b # v0.28.0
+    with:
+      # Run from the repo root with BASE_URL set. mystmd 1.14 needs Node >= 22,
+      # which the runner provides. --strict fails the build on any error,
+      # including a failed {eval}.
+      build-command: >-
+        cd docs &&
+        uv run --frozen --only-group docs
+        npx -y mystmd@1.14.0 build --html --execute --strict
+
+  release:
+    needs: [docs]
+    if: github.ref_type == 'tag'
+    uses: DiamondLightSource/myst-version-switcher-plugin/.github/workflows/release.yml@93a04a75ed5a93a51978d88d821f88870bd2f05b # v0.28.0
+    permissions:
+      contents: write
