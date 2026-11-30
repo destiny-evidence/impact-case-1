@@ -24,11 +24,13 @@ VALUES_JSON = _REPO_ROOT / 'docs' / 'values.json'
 
 # The pipeline the docs report as chosen, and the systems the prose compares it with.
 ROLES = {
-    'selected': 'ML → LLM (high recall)',
+    'selected': 'ML → LLM (high recall, crowd)',
     'llm': 'LLM only (high recall)',
-    'ml': 'ML only',
-    'ensemble': 'ML or LLM (high recall)',
+    'ml': 'ML only (crowd)',
+    'ensemble': 'ML or LLM (high recall, crowd)',
 }
+# The filtering model inside the selected pipeline, a column of ``load_inout_predictions``.
+FILTER = 'ML filter (crowd)'
 
 METRICS = ('precision', 'recall', 'f1', 'f2')
 
@@ -50,13 +52,15 @@ def inout_doc_values(comp: pd.DataFrame, preds: pd.DataFrame) -> dict[str, str]:
     Per role ``r`` in ``ROLES``: ``{r}`` (system label), ``{r}_{metric}`` and ``{r}_{metric}_ci``, ``{r}_to_llm`` and
     ``{r}_cost``. Relative to the selected system: ``selected_vs_{r}_{metric}`` and ``cost_saving`` (against ``llm``).
     Per metric: ``best_{metric}`` and ``best_{metric}_value``. Per ordered pair of roles and ``filter`` (the
-    filtering model alone): ``fn_either_{a}_{b}`` and ``fn_both_{a}_{b}``, the false negatives of either and of both.
-    Test-set facts: ``n_test``, ``n_test_relevant`` and ``n_crowd_labels``.
+    ``FILTER`` model alone): ``fn_either_{a}_{b}`` and ``fn_both_{a}_{b}``, the false negatives of either and of
+    both. Test-set facts: ``n_test``, ``n_test_relevant`` and ``n_crowd_labels``.
     """
     by_system = comp.set_index('system')
     missing = [label for label in ROLES.values() if label not in by_system.index]
     if missing:
         raise ValueError(f'ROLES names systems not in the comparison: {missing}. Available: {list(by_system.index)}')
+    if FILTER not in preds.columns:
+        raise ValueError(f'FILTER {FILTER!r} is not a column of the predictions: {list(preds.columns)}')
 
     v: dict[str, str] = {}
     sel = by_system.loc[ROLES['selected']]
@@ -79,7 +83,7 @@ def inout_doc_values(comp: pd.DataFrame, preds: pd.DataFrame) -> dict[str, str]:
 
     relevant = preds.gold == 1
     fn = {role: set(preds.external_id[relevant & (preds[label] == 0)]) for role, label in ROLES.items()}
-    fn['filter'] = set(preds.external_id[relevant & (preds['ML filter'] == 0)])
+    fn['filter'] = set(preds.external_id[relevant & (preds[FILTER] == 0)])
     for a, b in permutations(fn, 2):
         v[f'fn_either_{a}_{b}'] = str(len(fn[a] | fn[b]))
         v[f'fn_both_{a}_{b}'] = str(len(fn[a] & fn[b]))

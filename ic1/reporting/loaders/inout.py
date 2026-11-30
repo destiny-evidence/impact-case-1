@@ -475,7 +475,8 @@ def _ml_pair(mld: Path) -> tuple[pd.DataFrame, pd.DataFrame, float, float]:
 class _Systems(TypedDict):
     external_id: np.ndarray
     gold: np.ndarray
-    filter_pass: np.ndarray
+    # Each filtering model's own pass decision, keyed 'ML filter' and 'ML filter (crowd)'.
+    filters: dict[str, np.ndarray]
     llm_cost_doc: float
     # (system label, family, mode, y_pred, fraction hitting the LLM)
     systems: list[tuple[str, str, str | None, np.ndarray, float]]
@@ -547,13 +548,19 @@ def _inout_systems(
     # model (OR-ing with the high-recall filter would collapse precision). The
     # prediction equals a full OR, but you only need the LLM on docs ML rejected —
     # ML's accepts are already positive — so it costs prop_reject, not the full run.
+    prop_reject_crowd = 1.0 - float(ml_pred_crowd.mean()) if has_crowd else 0.0
     for m in llm_inc:
         systems.append((f'ML or LLM ({m})', 'ML or LLM', m, ml_pred | llm_inc[m], prop_reject))
+        if has_crowd:
+            systems.append((f'ML or LLM ({m}, crowd)', 'ML (crowd)', m, ml_pred_crowd | llm_inc[m], prop_reject_crowd))
 
+    filters = {'ML filter': filt_pass}
+    if has_crowd:
+        filters['ML filter (crowd)'] = crowd_pass
     return {
         'external_id': df.external_id.to_numpy(),
         'gold': yt,
-        'filter_pass': filt_pass,
+        'filters': filters,
         'llm_cost_doc': llm_cost_doc,
         'systems': systems,
     }
@@ -583,8 +590,8 @@ def load_inout_comparison(
 
     When crowd-trained predictions exist under ``crowd_model_dir`` (default
     ``data/models/inout_crowd/results/model``), extra family ``ML (crowd)``
-    rows mirror the ML-only system and every cascade operating point,
-    substituting the crowd models' probabilities and thresholds.
+    rows mirror the ML-only system and every cascade and OR-ensemble operating
+    point, substituting the crowd models' probabilities and thresholds.
 
     Intervals use the same Dirichlet-multinomial confusion-matrix posterior as
     ``classify``'s finalise (``posterior_metric_summaries``). Cost is the LLM
@@ -621,11 +628,12 @@ def load_inout_predictions(
     """Per-document test decisions behind ``load_inout_comparison``.
 
     One row per test document with ``external_id``, ``gold``, one 0/1 column per
-    system label and an ``ML filter`` column holding the filtering model's own
-    pass decision.
+    system label, and ``ML filter`` and ``ML filter (crowd)`` columns holding each
+    filtering model's own pass decision (the crowd column only when crowd
+    predictions exist).
     """
     s = _inout_systems(llm_run, ml_model_dir, crowd_model_dir)
     cols = {'external_id': s['external_id'], 'gold': s['gold']}
     cols |= {name: yp for name, _, _, yp, _ in s['systems']}
-    cols['ML filter'] = s['filter_pass']
+    cols |= s['filters']
     return pd.DataFrame(cols)

@@ -270,7 +270,8 @@ def plot_comparison(
             ax.errorbar(
                 r[metric],
                 base + offsets[si],
-                xerr=[[r[metric] - r[f'{metric}_lo']], [r[f'{metric}_hi'] - r[metric]]],
+                # A point estimate at 0 or 1 can fall just outside the posterior HDI.
+                xerr=[[max(r[metric] - r[f'{metric}_lo'], 0.0)], [max(r[f'{metric}_hi'] - r[metric], 0.0)]],
                 fmt=marker,
                 color=color,
                 ecolor=color,
