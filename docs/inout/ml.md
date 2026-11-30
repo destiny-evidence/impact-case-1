@@ -18,7 +18,7 @@ For each candidate model, we specify a set of parameters to search, and optimise
 
 We then select the model-parameter-threshold combination that performs the best across all combinations of models, parameters and thresholds for two objectives:
 - F2, to select the model for a ML-only pipeline
-- Highest precision where recall > 95, to select the model for the ML-filter -> LLM pipeline.
+- Fewest documents passed on to the LLM while keeping validation recall at or above 0.97, to select the model for the ML-filter -> LLM pipeline.
 
 ```{figure} ../figures/inout/data_splits.svg
 :name: inout-splits

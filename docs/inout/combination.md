@@ -30,6 +30,7 @@ Intervals for every system are given in [the comparison table](#tbl-inout-compar
 ```{figure} ../figures/inout/comparison.svg
 :name: inout-comparison
 :width: 100%
+:alt: Forest plot of precision, recall, F1 and F2 with 95% intervals for each system on the held-out test set.
 **Head-to-head on the held-out test set ({eval}`v.n_test` documents, {eval}`v.n_test_relevant` relevant).** 
 Point estimates and 95% highest-density intervals for precision, recall, F1 and F2,
 computed from a Dirichlet–multinomial confusion-matrix posterior. 
@@ -61,7 +62,7 @@ with minor impacts on performance.
 
 ### Findings
 
-In fact, errors were not corrrelated, meaning that combining ML and LLMs has interesting implications for performance.
+In fact, errors were not correlated, meaning that combining ML and LLMs has interesting implications for performance.
 
 An option we had not considered, including all records where *either* the ML-only classifier
 *or* the LLM classifier included a document, reaches a recall of {eval}`v.ensemble_recall_ci` and an F2 of {eval}`v.ensemble_f2_ci`.
