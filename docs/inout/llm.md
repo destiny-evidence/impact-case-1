@@ -15,7 +15,7 @@ v = types.SimpleNamespace(**json.loads(pathlib.Path('../values.json').read_text(
 
 Observing the different interpretations of the annotation guidance visible in the annotated data,
 and recognising the different preferences for precision and recall in repository users, we encode
-our three precision/recall operating points explicitly in separate prompts for each mode (see [](llm-prompts)).
+our three precision/recall operating points explicitly in separate prompts for each mode (see [](#llm-prompts)).
 
 - **high recall** — any climate signal plus any health/mitigation/adaptation
   signal; err toward include.

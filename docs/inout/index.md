@@ -30,9 +30,9 @@ Balancing precision and recall is always a trade-off, as optimising recall gener
 
 Different users of the repository will have different preferences for precision and recall. For example, researchers using the repository as a basis for systematic reviews need the repository to have high recall (at the cost of lower precision), while policymakers who do not have time to sift through irrrelevant or marginally relevant records will prefer a repository with high precision (at the cost of recall).
 
-We therefore employ 3 classiciation modes, or operating points: 
+We therefore employ 3 classification modes, or operating points: 
 - a high precision mode, 
 - a high recall mode, 
-- and a high recall mode.
+- and a best balance mode.
 
 Each is evaluated separately.
