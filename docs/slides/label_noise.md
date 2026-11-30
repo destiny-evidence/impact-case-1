@@ -6,8 +6,18 @@ exports:
   - format: typst
     template: ./template
     output: ./label_noise_slides.pdf
+kernelspec:
+  name: python3
+  display_name: Python 3
+execute:
+  cache: false
 ---
-<!-- generated from label_noise.src.md by `python -m ic1.reporting.build_figures` — do not edit -->
+
+```{code-cell} python
+:tags: [remove-cell]
+import json, pathlib, types
+v = types.SimpleNamespace(**json.loads(pathlib.Path('../values.json').read_text()))
+```
 
 # 1. Classifying relevance to climate and health
 
@@ -36,14 +46,14 @@ exports:
 Because prompt iteration was tricky, and to cater to different users of the repository,
 we customised prompts to optimise higher precision or higher recall.
 
-Our high-recall prompt achieved a precision of 0.63 and a recall of 0.86.
+Our high-recall prompt achieved a precision of {eval}`v.label_noise_hr_precision` and a recall of {eval}`v.label_noise_hr_recall`.
 
 ```{include} ../tables/slides_label_noise_errors.md
 ```
 
 ## Are we bad at LLM? Or did we achieve superhuman performance?
 
-Each of these 54 disagreements counts as a classifier error.
+Each of these {eval}`v.label_noise_n_disagreements` disagreements counts as a classifier error.
 
 That is only correct when the human label is right.
 
@@ -111,8 +121,8 @@ So we re-screened
 ```{include} ../tables/slides_label_noise_rescreened.md
 ```
 
-131 records received a new decision.
-3 more were re-screened without a decision.
+{eval}`v.label_noise_n_decided` records received a new decision.
+{eval}`v.label_noise_n_no_decision` more were re-screened without a decision.
 
 ## Blind rescreening
 
@@ -132,7 +142,7 @@ They did not see
 ```
 
 Unanimous labels are rarely wrong.
-The sample where the LLM agrees contains 0 overturned labels, which is still compatible with up to about 31 errors among its 488 records.
+The sample where the LLM agrees contains {eval}`v.label_noise_unanimous_agree_overturned` overturned labels, which is still compatible with up to about {eval}`v.label_noise_unanimous_agree_upper` errors among its {eval}`v.label_noise_unanimous_agree_size` records.
 
 ## Step 2: resolved records are less stable
 
@@ -140,7 +150,7 @@ The sample where the LLM agrees contains 0 overturned labels, which is still com
 ```
 
 Contested labels carry most of the noise.
-Where the LLM disagrees with a resolution, the second opinion sides with the LLM in 10 of 26 records.
+Where the LLM disagrees with a resolution, the second opinion sides with the LLM in {eval}`v.label_noise_resolved_disagree_overturned` of {eval}`v.label_noise_resolved_disagree_answered` records.
 
 ## Step 3: between and within resolvers
 
@@ -150,7 +160,7 @@ On resolved records, the second opinion agreed with the earlier resolution as fo
 ```
 
 Resolvers agree with themselves more often than with each other.
-The test–retest group has only 22 records, so this comparison is uncertain.
+The test–retest group has only {eval}`v.label_noise_retest_n` records, so this comparison is uncertain.
 
 ## Step 4: how many labels are wrong
 
@@ -187,13 +197,13 @@ The ranking of the systems is unchanged.
 
 ## Take-aways
 
-- About 3% of test labels are wrong, concentrated in records the coders disagreed on.
+- About {eval}`v.label_noise_wrong_share` of test labels are wrong, concentrated in records the coders disagreed on.
 - Unanimous labels are fairly reliable.
-- Label noise explains between 19% and 33% of the high-recall LLM's errors.
+- Label noise explains between {eval}`v.label_noise_noise_share_lo` and {eval}`v.label_noise_noise_share_hi` of the high-recall LLM's errors.
 - The measured performance understates the classifiers slightly, and the systems rank the same.
 
 ## Limitations
 
 - The second opinion is one senior coder's decision, so it remains fallible.
-- No unanimous include where the LLM agrees was sampled, so errors among those 17 records are not estimated.
+- No unanimous include where the LLM agrees was sampled, so errors among those {eval}`v.label_noise_unestimated_size` records are not estimated.
 - The test–retest group is small.

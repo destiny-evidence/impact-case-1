@@ -16,7 +16,8 @@ from pathlib import Path
 import pandas as pd
 
 from ic1.reporting.loaders.inout import _ML_CROWD_MODEL_DIR, _ML_MODEL_DIR, load_inout_comparison, load_inout_predictions
-from ic1.reporting.tables import ci_cell, format_money
+from ic1.reporting.loaders.label_noise import LabelNoise
+from ic1.reporting.tables import HIGH_RECALL_SYSTEM, arm_agreement, ci_cell, format_money
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 VALUES_JSON = _REPO_ROOT / 'docs' / 'values.json'
@@ -87,6 +88,36 @@ def inout_doc_values(comp: pd.DataFrame, preds: pd.DataFrame) -> dict[str, str]:
     v['n_test_relevant'] = f'{int(relevant.sum()):,}'
     v['n_crowd_labels'] = f'{_n_crowd_labels():,}'
     return v
+
+
+def label_noise_doc_values(noise: LabelNoise) -> dict[str, str]:
+    """Values for the label-noise slides from ``load_label_noise``, keyed ``label_noise_*``."""
+    o = noise.overturns.set_index('cell')
+    total = o.loc['total']
+    comp = noise.composition.set_index('system').loc[HIGH_RECALL_SYSTEM]
+    wide = noise.metrics.set_index(['system', 'reference'])
+    arms = noise.arms.set_index('arm')
+    unestimated = noise.unestimated.set_index('cell')
+    shares = sorted([comp.FP_noise_share, comp.FN_noise_share])
+    resolved_disagree = o.loc['resolved-disagree']
+    values = {
+        'n_disagreements': str(int(comp.FP + comp.FN)),
+        'hr_precision': f'{wide.loc[(HIGH_RECALL_SYSTEM, "original"), "precision"]:.2f}',
+        'hr_recall': f'{wide.loc[(HIGH_RECALL_SYSTEM, "original"), "recall"]:.2f}',
+        'n_decided': str(int(total.answered)),
+        'n_no_decision': str(noise.n_exported - noise.n_answered),
+        'unanimous_agree_overturned': str(int(o.loc['unanimous-agree', 'include→exclude'] + o.loc['unanimous-agree', 'exclude→include'])),
+        'unanimous_agree_upper': f'{o.loc["unanimous-agree", "est_hi"]:.0f}',
+        'unanimous_agree_size': str(int(o.loc['unanimous-agree', 'cell_size'])),
+        'resolved_disagree_overturned': str(int(resolved_disagree['include→exclude'] + resolved_disagree['exclude→include'])),
+        'resolved_disagree_answered': str(int(resolved_disagree.answered)),
+        'retest_n': str(arm_agreement(arms.loc['self'].drop(['answered', 'weighted_agreement', 'weighted_kappa']))[1]),
+        'wrong_share': f'{total.overturn_rate * 100:.0f}%',
+        'noise_share_lo': f'{shares[0] * 100:.0f}%',
+        'noise_share_hi': f'{shares[1] * 100:.0f}%',
+        'unestimated_size': str(int(unestimated.loc['unanimous-agree', 'size'])),
+    }
+    return {f'label_noise_{k}': v for k, v in values.items()}
 
 
 def update_doc_values(values: dict[str, str], path: Path = VALUES_JSON) -> None:

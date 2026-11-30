@@ -16,7 +16,7 @@ from pathlib import Path
 
 from matplotlib.figure import Figure
 
-from ic1.reporting.doc_values import inout_doc_values, update_doc_values
+from ic1.reporting.doc_values import inout_doc_values, label_noise_doc_values, update_doc_values
 from ic1.reporting.loaders import (
     inout_agreement_by_set,
     inout_coder_counts,
@@ -65,7 +65,6 @@ from ic1.reporting.plots import (
     plot_taxonomy_level_scores,
     plot_unanimous_funnel,
 )
-from ic1.reporting.slides import render_label_noise_slides
 from ic1.reporting.style import MODE_COLORS, apply_style
 from ic1.reporting.tables import (
     annotation_agreement_markdown,
@@ -279,7 +278,7 @@ def build_label_noise(formats: tuple[str, ...]) -> None:
     _write_table(label_noise_slide_total_markdown(noise.overturns), 'slides_label_noise_total')
     _write_table(label_noise_slide_scores_markdown(noise.metrics), 'slides_label_noise_scores')
     _write_table(label_noise_slide_composition_markdown(noise.composition), 'slides_label_noise_composition')
-    render_label_noise_slides(noise)
+    update_doc_values(label_noise_doc_values(noise))
 
 
 def main() -> None:
