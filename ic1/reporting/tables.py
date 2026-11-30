@@ -127,6 +127,20 @@ def metrics_markdown(
     return '\n'.join(lines) + '\n'
 
 
+def ci_cell(r: pd.Series, m: str, decimals: int = 2) -> str:
+    """A metric with its 95% HDI from the ``{m}_lo``/``{m}_hi`` columns, e.g. ``0.72 [0.66–0.78]``."""
+    return f'{r[m]:.{decimals}f} [{r[f"{m}_lo"]:.{decimals}f}–{r[f"{m}_hi"]:.{decimals}f}]'
+
+
+def format_money(v: float) -> str:
+    """A USD amount in whole dollars, thousands (``$7k``) or millions (``$1.2M``)."""
+    if v >= 1e6:
+        return f'${v / 1e6:.1f}M'
+    if v >= 1e3:
+        return f'${v / 1e3:.0f}k'
+    return f'${v:.0f}'
+
+
 def comparison_markdown(df: pd.DataFrame, *, decimals: int = 2) -> str:
     """System comparison: point estimate + 95% HDI per metric, plus cost.
 
@@ -134,17 +148,6 @@ def comparison_markdown(df: pd.DataFrame, *, decimals: int = 2) -> str:
     the cost column extrapolates the LLM run's per-doc cost to the full corpus
     (the cascade pays it only on the fraction the filter forwards).
     """
-
-    def ci(r: pd.Series, m: str) -> str:
-        return f'{r[m]:.{decimals}f} [{r[f"{m}_lo"]:.{decimals}f}–{r[f"{m}_hi"]:.{decimals}f}]'
-
-    def money(v: float) -> str:
-        if v >= 1e6:
-            return f'${v / 1e6:.1f}M'
-        if v >= 1e3:
-            return f'${v / 1e3:.0f}k'
-        return f'${v:.0f}'
-
     cols = ['System', 'Precision', 'Recall', 'F1', 'F2', 'Sent to LLM', 'Corpus cost']
     lines = [
         '| ' + ' | '.join(cols) + ' |',
@@ -156,12 +159,12 @@ def comparison_markdown(df: pd.DataFrame, *, decimals: int = 2) -> str:
             + ' | '.join(
                 [
                     str(r.system),
-                    ci(r, 'precision'),
-                    ci(r, 'recall'),
-                    ci(r, 'f1'),
-                    ci(r, 'f2'),
+                    ci_cell(r, 'precision', decimals),
+                    ci_cell(r, 'recall', decimals),
+                    ci_cell(r, 'f1', decimals),
+                    ci_cell(r, 'f2', decimals),
                     f'{r.prop_to_llm * 100:.0f}%',
-                    money(r.corpus_cost),
+                    format_money(r.corpus_cost),
                 ]
             )
             + ' |'
@@ -175,10 +178,6 @@ def crowd_markdown(crowd: pd.DataFrame, *, decimals: int = 2) -> str:
     Consumes ``load_inout_crowd``. One row per scope (all crowd items / test
     subset); metric cells read ``0.64 [0.56–0.72]``.
     """
-
-    def ci(r: pd.Series, m: str) -> str:
-        return f'{r[m]:.{decimals}f} [{r[f"{m}_lo"]:.{decimals}f}–{r[f"{m}_hi"]:.{decimals}f}]'
-
     cols = ['Scope', 'n', 'Precision', 'Recall', 'F1', 'F2']
     lines = [
         '| ' + ' | '.join(cols) + ' |',
@@ -191,10 +190,10 @@ def crowd_markdown(crowd: pd.DataFrame, *, decimals: int = 2) -> str:
                 [
                     str(r.label),
                     f'{int(r.n):,}',
-                    ci(r, 'precision'),
-                    ci(r, 'recall'),
-                    ci(r, 'f1'),
-                    ci(r, 'f2'),
+                    ci_cell(r, 'precision', decimals),
+                    ci_cell(r, 'recall', decimals),
+                    ci_cell(r, 'f1', decimals),
+                    ci_cell(r, 'f2', decimals),
                 ]
             )
             + ' |'

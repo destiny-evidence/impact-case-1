@@ -16,6 +16,7 @@ from pathlib import Path
 
 from matplotlib.figure import Figure
 
+from ic1.reporting.doc_values import inout_doc_values, update_doc_values
 from ic1.reporting.loaders import (
     inout_agreement_by_set,
     inout_coder_counts,
@@ -31,6 +32,7 @@ from ic1.reporting.loaders import (
     load_crowd_screeners,
     load_inout_crowd,
     load_inout_model_costs,
+    load_inout_predictions,
     load_inout_prompt_churn,
     load_inout_prompts,
     load_inout_runs,
@@ -185,6 +187,7 @@ def build_inout(formats: tuple[str, ...]) -> None:
         comp = load_inout_comparison()
         _save(plot_comparison(comp), 'inout', 'comparison', formats)
         _write_table(comparison_markdown(comp), 'inout_comparison')
+        update_doc_values(inout_doc_values(comp, load_inout_predictions()))
     except (FileNotFoundError, ValueError) as e:
         print(f'  skipping comparison: {e}')
     try:

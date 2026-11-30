@@ -38,6 +38,10 @@ dev = [
     "marimo>=0.24.0",
     "ty>=0.0.90",
 ]
+docs = [
+    "ipykernel>=7.4.0",
+    "jupyter-server>=2.21.1",
+]
 
 [tool.uv.sources]
 nacsos_data = [

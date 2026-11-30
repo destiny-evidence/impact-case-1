@@ -472,40 +472,21 @@ def _ml_pair(mld: Path) -> tuple[pd.DataFrame, pd.DataFrame, float, float]:
     return ml_only, filt, t_ml, t_filt
 
 
-def load_inout_comparison(
+class _Systems(TypedDict):
+    external_id: np.ndarray
+    gold: np.ndarray
+    filter_pass: np.ndarray
+    llm_cost_doc: float
+    # (system label, family, mode, y_pred, fraction hitting the LLM)
+    systems: list[tuple[str, str, str | None, np.ndarray, float]]
+
+
+def _inout_systems(
     llm_run: Path | str | None = None,
     ml_model_dir: Path | str | None = None,
     crowd_model_dir: Path | str | None = None,
-    corpus_size: int = 6_000_000,
-    seed: int = 42,
-) -> pd.DataFrame:
-    """Head-to-head on the *identical* held-out test set, with Bayesian 95% HDIs
-    and a cost proxy (issue #1).
-
-    Join key: the deet ``external_id`` IS the nacsos ``item_id`` (== splits.test),
-    so the LLM comparison rows and the finalised ML predictions align 1:1.
-
-    Systems — one row per operating point for the two LLM-using families, plus a
-    single ML-only reference:
-      - LLM only (mode) : that operating-point decision on every doc.
-      - ML only         : the F-beta-selected model, thresholded ("Optimal ML-only").
-      - ML -> LLM (mode): the high-recall *filtering* model gates the corpus; docs
-                          it passes take the LLM's ``mode`` decision, docs it drops
-                          are excluded — simulated by reusing the LLM's decisions
-                          on the passed docs.
-
-    When crowd-trained predictions exist under ``crowd_model_dir`` (default
-    ``data/models/inout_crowd/results/model``), extra family ``ML (crowd)``
-    rows mirror the ML-only system and every cascade operating point,
-    substituting the crowd models' probabilities and thresholds.
-
-    Intervals use the same Dirichlet-multinomial confusion-matrix posterior as
-    ``classify``'s finalise (``posterior_metric_summaries``). Cost is the LLM
-    run's recorded USD/doc extrapolated to ``corpus_size``; the cascade pays it
-    only on the fraction the filter forwards, ML-only is ~free. Columns include
-    ``system``, ``family``, ``mode``, the four point metrics, ``*_lo``/``*_hi``
-    HDIs, ``prop_to_llm`` and ``corpus_cost``.
-    """
+) -> _Systems:
+    """Gold labels and every compared system's test decisions, aligned on the LLM test documents."""
     root = Path(llm_run) if llm_run is not None else _latest_test_run()
     mld = Path(ml_model_dir) if ml_model_dir is not None else _ML_MODEL_DIR
     crowdd = Path(crowd_model_dir) if crowd_model_dir is not None else _ML_CROWD_MODEL_DIR
@@ -551,7 +532,6 @@ def load_inout_comparison(
     prop_pass = float(filt_pass.mean())  # cascade: LLM runs on forwarded docs
     prop_reject = 1.0 - float(ml_pred.mean())  # OR: LLM runs on ML's rejects only
 
-    # (system label, family, mode, y_pred, fraction hitting the LLM)
     systems: list[tuple[str, str, str | None, np.ndarray, float]] = []
     for m in llm_inc:
         systems.append((f'LLM only ({m})', 'LLM only', m, llm_inc[m], 1.0))
@@ -570,14 +550,59 @@ def load_inout_comparison(
     for m in llm_inc:
         systems.append((f'ML or LLM ({m})', 'ML or LLM', m, ml_pred | llm_inc[m], prop_reject))
 
+    return {
+        'external_id': df.external_id.to_numpy(),
+        'gold': yt,
+        'filter_pass': filt_pass,
+        'llm_cost_doc': llm_cost_doc,
+        'systems': systems,
+    }
+
+
+def load_inout_comparison(
+    llm_run: Path | str | None = None,
+    ml_model_dir: Path | str | None = None,
+    crowd_model_dir: Path | str | None = None,
+    corpus_size: int = 6_000_000,
+    seed: int = 42,
+) -> pd.DataFrame:
+    """Head-to-head on the *identical* held-out test set, with Bayesian 95% HDIs
+    and a cost proxy (issue #1).
+
+    Join key: the deet ``external_id`` IS the nacsos ``item_id`` (== splits.test),
+    so the LLM comparison rows and the finalised ML predictions align 1:1.
+
+    Systems — one row per operating point for the two LLM-using families, plus a
+    single ML-only reference:
+      - LLM only (mode) : that operating-point decision on every doc.
+      - ML only         : the F-beta-selected model, thresholded ("Optimal ML-only").
+      - ML -> LLM (mode): the high-recall *filtering* model gates the corpus; docs
+                          it passes take the LLM's ``mode`` decision, docs it drops
+                          are excluded — simulated by reusing the LLM's decisions
+                          on the passed docs.
+
+    When crowd-trained predictions exist under ``crowd_model_dir`` (default
+    ``data/models/inout_crowd/results/model``), extra family ``ML (crowd)``
+    rows mirror the ML-only system and every cascade operating point,
+    substituting the crowd models' probabilities and thresholds.
+
+    Intervals use the same Dirichlet-multinomial confusion-matrix posterior as
+    ``classify``'s finalise (``posterior_metric_summaries``). Cost is the LLM
+    run's recorded USD/doc extrapolated to ``corpus_size``; the cascade pays it
+    only on the fraction the filter forwards, ML-only is ~free. Columns include
+    ``system``, ``family``, ``mode``, the four point metrics, ``*_lo``/``*_hi``
+    HDIs, ``prop_to_llm`` and ``corpus_cost``.
+    """
+    s = _inout_systems(llm_run, ml_model_dir, crowd_model_dir)
+    yt, llm_cost_doc = s['gold'], s['llm_cost_doc']
     rows = []
-    for name, family, mode, yp, to_llm in systems:
+    for name, family, mode, yp, to_llm in s['systems']:
         rows.append(
             {
                 'system': name,
                 'family': family,
                 'mode': mode,
-                'n': int(df.shape[0]),
+                'n': len(yt),
                 **_point(yt, yp),
                 **_ci(yt, yp, seed=seed),
                 'prop_to_llm': to_llm,
@@ -586,3 +611,21 @@ def load_inout_comparison(
             }
         )
     return pd.DataFrame(rows)
+
+
+def load_inout_predictions(
+    llm_run: Path | str | None = None,
+    ml_model_dir: Path | str | None = None,
+    crowd_model_dir: Path | str | None = None,
+) -> pd.DataFrame:
+    """Per-document test decisions behind ``load_inout_comparison``.
+
+    One row per test document with ``external_id``, ``gold``, one 0/1 column per
+    system label and an ``ML filter`` column holding the filtering model's own
+    pass decision.
+    """
+    s = _inout_systems(llm_run, ml_model_dir, crowd_model_dir)
+    cols = {'external_id': s['external_id'], 'gold': s['gold']}
+    cols |= {name: yp for name, _, _, yp, _ in s['systems']}
+    cols['ML filter'] = s['filter_pass']
+    return pd.DataFrame(cols)

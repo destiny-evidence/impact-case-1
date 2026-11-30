@@ -1,6 +1,17 @@
 ---
 title: LLM classification
+kernelspec:
+  name: python3
+  display_name: Python 3
+execute:
+  cache: false
 ---
+
+```{code-cell} python
+:tags: [remove-cell]
+import json, pathlib, types
+v = types.SimpleNamespace(**json.loads(pathlib.Path('../values.json').read_text()))
+```
 
 Observing the different interpretations of the annotation guidance visible in the annotated data,
 and recognising the different preferences for precision and recall in repository users, we encode
@@ -20,7 +31,7 @@ Recall was highest in the high-recall setting, lower in the best balance,
 and lower again in high precision, with the reverse being true for precision.
 
 High recall mode achieves an F2 score (which weights recall more strongly than precision)
-of 0.80, with an F1 score of 0.72.
+of {eval}`v.llm_f2`, with an F1 score of {eval}`v.llm_f1`.
 
 :::{include} ../tables/inout_test_metrics.md
 :::
