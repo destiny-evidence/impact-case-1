@@ -1,0 +1,41 @@
+name: Publish
+
+# Rebuilds the whole Pages site after each CI run and deploys it: main, every v*
+# release (with stable/ aliasing the newest), and every open PR as pr-<n>.
+
+on:
+  # Matches the CI workflow by its `name:`, not its filename.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  # Fork-PR previews and manual re-deploys.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Fork PR to approve + preview (empty = plain re-deploy)"
+        required: false
+        default: ""
+
+jobs:
+  publish:
+    # `conclusion`: workflow_run also fires on failed runs, which have no docs
+    # artifact. `head_repository`: workflow_run holds a write token even for fork
+    # PRs, so forks only publish through a maintainer's workflow_dispatch.
+    # `merge_group`: merge-queue builds are never gathered.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.event != 'merge_group')
+    uses: DiamondLightSource/myst-version-switcher-plugin/.github/workflows/publish-gh-pages.yml@93a04a75ed5a93a51978d88d821f88870bd2f05b # v0.28.0
+    with:
+      pr: ${{ inputs.pr }}
+      # Caps on published releases and PR previews; Pages rejects a site over 1 GB.
+      max-releases: "30"
+      max-prs: "20"
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+      statuses: write

@@ -25,6 +25,9 @@ project:
     - document screening
     - taxonomy classification
   github: https://github.com/destiny-evidence/impact-case-1
+  plugins:
+    # Version dropdown; the release is immutable, so this URL is fixed content.
+    - https://github.com/DiamondLightSource/myst-version-switcher-plugin/releases/download/v0.28.0/version-switcher.mjs
   # exports:
   #   - format: typst
   #     output: exports/destiny-ic1.pdf
@@ -47,6 +50,7 @@ site:
     logo_text: Destiny IC1
   parts:
     primary_sidebar_footer: parts/primary_sidebar_footer.md
+    navbar_end: parts/navbar_end.md
   actions:
     - title: Code
       url: https://github.com/destiny-evidence/impact-case-1
