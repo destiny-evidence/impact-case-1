@@ -42,7 +42,8 @@ project:
         - file: inout/crowd.md
     - file: taxonomy.md
 site:
-  template: book-theme
+  # book-theme v2.0.0, pinned by commit; `book-theme` alone fetches its main branch.
+  template: https://github.com/myst-templates/book-theme/archive/08951401cf4aa6710f040fe34dcf0c1351a08639.zip
   options:
     hide_outline: false
     favicon: favicon.png
