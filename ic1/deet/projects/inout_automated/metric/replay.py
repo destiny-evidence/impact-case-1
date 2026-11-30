@@ -22,7 +22,7 @@ from deet.optimisers.dspy_setup import require_dspy
 from .checks import run_checks
 from .flags import PROJECT_DIR, gold_standard_path
 from .record import build_record
-from .screening_metric import WEIGHTS, _reasoning_text, parse_decision, screening_metric
+from .metric_best_balance import WEIGHTS, _reasoning_text, parse_decision, screening_metric
 
 INOUT_DIR = PROJECT_DIR.parent / 'inout'
 EXPERIMENTS_DIR = INOUT_DIR / 'data-extraction-experiments'

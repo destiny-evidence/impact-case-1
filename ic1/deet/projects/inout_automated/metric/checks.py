@@ -146,7 +146,7 @@ def no_outside_info(rec: RecordSignals, reasoning: Reasoning) -> CheckResult:
 
 
 def run_checks(rec: RecordSignals, decision: bool, reasoning_text: str) -> list[CheckResult]:
-    """Run all six checks. Names match the keys of screening_metric.WEIGHTS."""
+    """Run all six checks. Names match the keys of metric_best_balance.WEIGHTS."""
     reasoning = analyse_reasoning(reasoning_text)
     return [
         grounding('climate', rec, reasoning),

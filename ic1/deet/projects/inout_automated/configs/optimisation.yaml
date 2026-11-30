@@ -1,0 +1,20 @@
+# GEPA settings for a small test run (pass with --optimisation-config-path).
+optimiser: gepa
+val_fraction: 0.2   # 80/20 split of the development IDs into optimiser train / val
+seed: 42
+stratify: true
+balance: false
+metric: ic1.deet.projects.inout_automated.metric.metric_best_balance:screening_metric
+attribute_id: 5   # column index in the gold data = "include - best balance"
+seed_prompt_path: configs/seed_prompt_generated-by-sonnet.yaml
+gepa:
+  # Small budget: ~20 metric calls for the seed on the val set, then each
+  # iteration costs 3 (minibatch) + 20 (val, only if the candidate improves).
+  max_metric_calls: 120
+  reflection_minibatch_size: 3
+  candidate_selection_strategy: pareto
+  use_merge: false
+  reflection_provider: azure   # TODO: only azure/ollama exist in deet's LLMProvider
+  reflection_model: gpt-5.6-terra
+#  reflection_temperature: 1.0
+  reflection_max_tokens: 32000

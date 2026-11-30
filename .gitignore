@@ -9,6 +9,7 @@ ic1/deet/projects/inout_automated/metric_replay
 *.env
 /claude_planning_sessions
 CLAUDE.md
+scripts/test_model_call.py
 .claude/
 .venv/
 .vscode/
