@@ -1,13 +1,13 @@
 name: Publish
 
 # Rebuilds the whole versioned docs site after each CI run and deploys it to Pages:
-# main, every v* release, every open PR as pr-<n>, and redirect aliases (stable/ and
-# v<major>/). Copied from DiamondLightSource/myst-version-switcher-plugin's
+# main, every v* release, every open PR as pr-<n>, and redirect aliases (stable/, and
+# v<major>/ or v0.<minor>/ below 1.0). Copied from DiamondLightSource/myst-version-switcher-plugin's
 # .github/workflows/publish-gh-pages.yml at v0.28.0 (93a04a7), with these changes:
 #   - a standalone workflow with its own triggers, in place of the reusable one;
 #   - assemble.mjs is fetched from the plugin at that pinned commit;
 #   - actions are pinned by commit hash;
-#   - stable/ and v<major>/ are redirect pages written by
+#   - stable/ and the release-series aliases are redirect pages written by
 #     .github/scripts/version_aliases.py, in place of a symlinked copy of the
 #     release (a copy served away from its build path does not start book-theme 2).
 # Upstream's other comments are kept so the file can be diffed against new releases.
@@ -475,8 +475,8 @@ jobs:
           stable_src=$(node "$GITHUB_WORKSPACE/.mvs/assemble/assemble.mjs" generate \
             --site-dir "$RUNNER_TEMP/site" --base-url "$PAGES_URL" \
             --default-branch "$DEFAULT" --required "$DEFAULT")
-          # stable/ (when a release is deployed) and v<major>/ are redirect pages; see
-          # the header.
+          # stable/ (when a release is deployed) and the release-series aliases are
+          # redirect pages; see the header.
           python3 "$GITHUB_WORKSPACE/.github/scripts/version_aliases.py" \
             "$RUNNER_TEMP/site" "$stable_src"
 

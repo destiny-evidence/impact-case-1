@@ -1,10 +1,11 @@
 """Write redirect aliases into an assembled versioned docs site.
 
-`stable/` redirects to the newest release, and `v<major>/` to the newest full release
-(vX.Y.Z, no prerelease suffix) of each major version. Every HTML page of the target
-version gets a stub at the same path under the alias, so deep links resolve, and the
-stub carries the query string and #anchor across. Releases are read from switcher.json,
-which lists tags newest-first.
+`stable/` redirects to the newest release, and each release series to its newest full
+release (vX.Y.Z, no prerelease suffix). A series is `v<major>/` from 1.0 on and
+`v0.<minor>/` below it, where the minor number marks breaking changes. Every HTML page
+of the target version gets a stub at the same path under the alias, so deep links
+resolve, and the stub carries the query string and #anchor across. Releases are read
+from switcher.json, which lists tags newest-first.
 
 Usage: version_aliases.py SITE_DIR [STABLE_TARGET]
 """
@@ -17,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-FULL_RELEASE = re.compile(r'^v(\d+)\.\d+\.\d+$')
+FULL_RELEASE = re.compile(r'^v(\d+)\.(\d+)\.\d+$')
 
 STUB = """<!doctype html>
 <html lang="en">
@@ -33,13 +34,15 @@ STUB = """<!doctype html>
 """
 
 
-def major_targets(entries: list[dict]) -> dict[str, str]:
-    """Map `v<major>` to the first (newest) full release of that major."""
+def series_targets(entries: list[dict]) -> dict[str, str]:
+    """Map each release series (`v<major>`, or `v0.<minor>` below 1.0) to its first (newest) full release."""
     targets: dict[str, str] = {}
     for entry in entries:
         match = FULL_RELEASE.match(entry['version'])
         if match:
-            targets.setdefault(f'v{match.group(1)}', entry['version'])
+            major, minor = match.groups()
+            series = f'v{major}' if major != '0' else f'v0.{minor}'
+            targets.setdefault(series, entry['version'])
     return targets
 
 
@@ -73,7 +76,7 @@ def main(argv: list[str]) -> int:
     stable = argv[2] if len(argv) > 2 else ''
     entries = json.loads((site / 'switcher.json').read_text(encoding='utf-8'))
 
-    aliases = major_targets(entries)
+    aliases = series_targets(entries)
     if stable:
         aliases['stable'] = stable
     for alias, target in sorted(aliases.items()):
