@@ -13,10 +13,11 @@ class ClassifierBase(ABC, BaseEstimator, ClassifierMixin):  # type: ignore[misc]
         model_params: dict[str, Any] | None = None,
     ):
         self.model_params_ = model_params or {}
+        self.threshold_: float | None = None
 
     @abstractmethod
-    def save(self, path: Path) -> None:
-        """Persist model for re-use and deployment."""
+    def save(self, path: Path, threshold: float | None = None) -> None:
+        """Persist model for re-use and deployment, with its decision threshold when given."""
         raise NotImplementedError
 
     @classmethod

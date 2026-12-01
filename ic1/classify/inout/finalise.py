@@ -1,5 +1,6 @@
 import json
 import logging
+import shutil
 from pathlib import Path
 from typing import Annotated
 
@@ -110,7 +111,8 @@ def finalise_models(
                 )
             )
             pd.DataFrame({'item_id': test['item_id'], 'y_true': y_test, 'y_prob': y_prob}).to_csv(out / 'test_predictions.csv', index=False)
-            model.save(out / 'weights')
+            shutil.rmtree(out / 'weights', ignore_errors=True)
+            model.save(out / 'weights', threshold=threshold)
             logger.info(f'Wrote {name} model + results to {out}')
         except Exception:
             logger.exception(f'Finalising {name} model failed; continuing with remaining models')
