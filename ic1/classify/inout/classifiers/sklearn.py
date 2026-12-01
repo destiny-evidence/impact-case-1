@@ -69,7 +69,7 @@ class SklearnClassifier(ClassifierBase):
             raise RuntimeError('Model must be trained before predicting!')
         return self.classes_[np.argmax(self.predict_proba(preprocess_text(X)), axis=1)]
 
-    def save(self, path: Path) -> None:
+    def save(self, path: Path, threshold: float | None = None) -> None:
         target = str((path / 'model.sklearn').resolve())
         logger.info(f'Saving trained model to {target}')
         if not self.model_:
@@ -79,7 +79,8 @@ class SklearnClassifier(ClassifierBase):
             self.get_params()
             | {
                 'model_': self.model_,
-            },
+            }
+            | ({'threshold_': threshold} if threshold is not None else {}),
             target,
         )
 
@@ -90,7 +91,9 @@ class SklearnClassifier(ClassifierBase):
         info = joblib.load(source)
         classes = info.pop('classes_')
         model = info.pop('model_')
+        threshold = info.pop('threshold_', None)
         classifier = cls(**info)
         classifier.model_ = model
         classifier.classes_ = classes
+        classifier.threshold_ = threshold
         return classifier

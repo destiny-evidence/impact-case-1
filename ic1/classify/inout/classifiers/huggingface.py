@@ -237,7 +237,7 @@ class HuggingfaceClassifier(ClassifierBase):
             raise RuntimeError('Model must be trained before predicting!')
         return self.classes_[(self.predict_proba(X) > 0.5).astype(int)]
 
-    def save(self, path: Path) -> None:
+    def save(self, path: Path, threshold: float | None = None) -> None:
         target = str(path.resolve())
         logger.info(f'Saving trained "{self.model_name}" model to {target}')
         if self.model_ is None:
@@ -250,7 +250,7 @@ class HuggingfaceClassifier(ClassifierBase):
         with open(path / 'model_info.json', 'w') as fp:
             # default=str guards against any residual non-JSON values (e.g. a torch tensor
             # class_weights in model_params); those fields are inert on reload.
-            json.dump(self.get_params(), fp=fp, indent=2, default=str)
+            json.dump(self.get_params() | ({'threshold': threshold} if threshold is not None else {}), fp=fp, indent=2, default=str)
 
     @classmethod
     def load(cls, path: Path) -> 'HuggingfaceClassifier':
@@ -262,8 +262,10 @@ class HuggingfaceClassifier(ClassifierBase):
         with open(path / 'model_info.json', 'r') as fp:
             info = json.load(fp)
         classes = info.pop('classes_')
+        threshold = info.pop('threshold', None)
         model = cls(**info)
         model.classes_ = np.asarray(classes)
+        model.threshold_ = threshold
         model.model_ = AutoModelForSequenceClassification.from_pretrained(source, dtype=torch.float32)
         if (path / 'tokenizer_config.json').exists():
             from transformers import AutoTokenizer
