@@ -1,0 +1,44 @@
+# Settings for the abstract-mutation balancing strategy (balancing_strategy: synthesize_includes).
+# Snapshotted into the train-val_splits strategy folder as balancing_config.yaml when used.
+# Provider and model are set per experiment (placeholders copied from the reflection model in optimisation.yaml).
+provider: azure
+model: gpt-5.6-terra
+temperature: 1.0        # reasoning models need 1.0
+max_tokens: 16000       # reasoning models need None or >= 16000
+num_threads: 8
+max_retries: 3
+max_synthetic_per_side: 500   # spend cap; raise it for a larger development set
+min_words: 40
+min_length_ratio: 0.6
+max_length_ratio: 1.5
+max_similarity: 0.9
+
+instructions: |
+  You write synthetic scientific abstracts for training a screening classifier.
+  You are given a real abstract that satisfies the inclusion criteria, and one instruction on how to change it.
+  Write a new, realistic abstract that still satisfies the inclusion criteria, so that a careful screener would still decide INCLUDE.
+  Keep the climate-related component and the qualifying health, mitigation or adaptation pathway of the original clearly present and explicit.
+  Change everything else as the instruction says. Do not copy sentences from the original. Do not invent a title, citation, or numbers that contradict the original's conclusions.
+  Write in the register of a journal abstract. Return only the new abstract text.
+
+mutation_modes:
+  paraphrase: Rewrite in different words and sentence structure, keeping all facts, the study design and the findings.
+  change_setting: Move the study to a different country, region, population or species, adapting the details accordingly.
+  change_exposure: Replace the specific climate factor, hazard, gas or intervention with a comparable one that satisfies the criteria equally well, and adapt the methods and findings.
+  change_emphasis: Restructure the abstract so a different aspect leads (methods, policy relevance or results), with the same qualifying content.
+  change_style_length: Use a different abstract style (for example structured with short sections, or one narrative paragraph) and a clearly different length within 30 percent of the original.
+
+inclusion_criteria: |
+  A record is an INCLUDE when it has BOTH:
+  1. A substantive climate-related component: climate change or variability; weather or climate variables (temperature, precipitation, drought, heat);
+     climate-related extremes (heatwaves, floods, storms, wildfires); fossil fuels or their greenhouse-gas emissions; greenhouse gases or other climate-forcing agents
+     (methane, CO2, N2O, black carbon); or an intervention that changes such emissions. It need not be the main topic, but it must be measured, modelled, analysed,
+     used as an exposure or outcome, or affected by an intervention. Incidental mentions do not count.
+  2. At least one qualifying pathway:
+     - Health: the climate-related factor is studied in relation to human health or health systems (not a merely possible implication; animal health alone does not count).
+     - Mitigation: an action, technology or policy that reduces or removes greenhouse gases or fossil-fuel use (merely measuring greenhouse gases is not enough;
+       technologies with no plausible real-world use do not count).
+     - Adaptation: research whose stated or directly inferable purpose is to inform human or societal adaptation, preparedness, resilience or climate-risk management
+       (hazard models, projections and risk assessments can qualify; biological acclimation or generic engineering resilience does not).
+  The connection must be explicit or directly inferable, not speculative. Climate terms need not appear literally. Air pollution in general is not climate-related unless the pollutant is a climate-forcing agent.
+  A greenhouse gas studied only as a drug or toxicant, and normal seasonal variation, do not qualify.

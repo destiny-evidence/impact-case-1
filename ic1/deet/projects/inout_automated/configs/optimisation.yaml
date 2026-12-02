@@ -2,8 +2,8 @@
 optimiser: gepa
 val_fraction: 0.2   # 80/20 split of the development IDs into optimiser train / val
 seed: 42
-stratify: true
-balance: false
+balancing_strategy: none
+# balancing_config_path: configs/mutation_config.yaml   # required when balancing_strategy: synthesize_includes
 metric: ic1.deet.projects.inout_automated.metric.metric_best_balance:screening_metric
 attribute_id: 5   # column index in the gold data = "include - best balance"
 screening: true   # student output is one boolean field called `include` (1 = include, 0 = exclude)
