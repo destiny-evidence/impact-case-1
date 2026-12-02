@@ -1,0 +1,22 @@
+method: dspy
+provider: azure
+max_workers: 8
+model: gpt-5.6-luna
+semantic_similarity_threshold: 0.5
+temperature: 1.0
+max_tokens: null
+max_context_tokens: 32000
+default_context_type: abstract_only
+truncate_on_overflow: false
+prompt_config:
+  system_prompt: 'You are screening academic documents for eligibility. Answer each
+    yes/no question from the provided document only, and return one JSON object keyed
+    by "attribute_<id>" with output_data, reasoning and additional_text.
+
+    '
+program_path: data-extraction-experiments/2026-12-01_11-55-19_run_350studies/optimised_program.json
+dspy_screening: true
+dynamic_json_schema: true
+include_reasoning: true
+include_additional_text: true
+edit_distance_match_threshold: 0.9

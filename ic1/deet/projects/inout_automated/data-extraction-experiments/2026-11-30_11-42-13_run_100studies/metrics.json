@@ -1,0 +1,27 @@
+{
+  "extraction_run_id": "2026-11-30_11-42-13_run_100studies",
+  "format_version": 1,
+  "attributes": [
+    {
+      "attribute_id": 5,
+      "attribute_label": "include - best balance",
+      "attribute_type": "integer",
+      "counts": {
+        "n_gold_instances": 100,
+        "n_good_source_instances": 10,
+        "n_good_citation_instances": 0
+      },
+      "metrics": {
+        "accuracy": 0.92,
+        "mean_absolute_error": 0.08,
+        "mean_absolute_percentage_error": 225179981368524.8,
+        "accuracy_given_good_source": 0.8,
+        "mean_absolute_error_given_good_source": 0.2,
+        "mean_absolute_percentage_error_given_good_source": 450359962737049.7,
+        "accuracy_given_bad_source": 0.9333333333333333,
+        "mean_absolute_error_given_bad_source": 0.06666666666666667,
+        "mean_absolute_percentage_error_given_bad_source": 200159983438688.72
+      }
+    }
+  ]
+}

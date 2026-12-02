@@ -18,7 +18,8 @@ from .record import RecordSignals, build_record
 METRIC_VERSION = '01'
 CORRECT_BASE, CORRECT_SPAN, FP_SPAN, FN_SPAN = 0.70, 0.30, 0.25, 0.10
 WEIGHTS = {'grounding_climate': 1.0, 'grounding_health': 1.0, 'connection': 1.5, 'if_in_doubt': 1.0, 'consistency': 1.0, 'no_outside_info': 1.0}
-DEFAULT_ATTRIBUTE_KEY = 'attribute_5'
+SCREENING_KEY = 'include'  # field name of deet's screening signature (screening: true)
+DEFAULT_ATTRIBUTE_KEY = 'attribute_5'  # fallback for the generic signature
 MAX_FEEDBACK_RULES = 3
 MAX_FEEDBACK_CHARS = 1500
 MAX_TERMS_PER_CATEGORY = 2
@@ -28,9 +29,11 @@ _FALSE_VALUES = {'false', 'exclude', 'no', '0'}
 
 
 def parse_decision(value: object) -> bool | None:
-    """Read a decision. Bools are used as they are; strings are matched case-insensitively. Anything else is None."""
+    """Read a decision. Bools are used as they are; the ints 0 and 1 map to False and True; strings are matched case-insensitively. Anything else is None."""
     if isinstance(value, bool):
         return value
+    if isinstance(value, int | float) and value in (0, 1):
+        return bool(value)
     if isinstance(value, str):
         normalised = value.strip().lower()
         if normalised in _TRUE_VALUES:
@@ -45,7 +48,10 @@ def _label(decision: bool) -> str:
 
 
 def _attribute_key(gold: Any) -> str:  # noqa: ANN401
-    keys = [key for key in gold.labels().keys() if key.startswith('attribute_')]  # noqa: SIM118
+    labels = gold.labels().keys()
+    if SCREENING_KEY in labels:
+        return SCREENING_KEY
+    keys = [key for key in labels if key.startswith('attribute_')]
     return keys[0] if len(keys) == 1 else DEFAULT_ATTRIBUTE_KEY
 
 

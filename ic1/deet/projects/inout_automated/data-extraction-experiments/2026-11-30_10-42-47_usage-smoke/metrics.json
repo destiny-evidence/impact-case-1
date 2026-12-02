@@ -1,0 +1,27 @@
+{
+  "extraction_run_id": "2026-11-30_10-42-47_usage-smoke2",
+  "format_version": 1,
+  "attributes": [
+    {
+      "attribute_id": 5,
+      "attribute_label": "include - best balance",
+      "attribute_type": "integer",
+      "counts": {
+        "n_gold_instances": 20,
+        "n_good_source_instances": 3,
+        "n_good_citation_instances": 0
+      },
+      "metrics": {
+        "accuracy": 0.8,
+        "mean_absolute_error": 0.2,
+        "mean_absolute_percentage_error": 675539944105574.4,
+        "accuracy_given_good_source": 1.0,
+        "mean_absolute_error_given_good_source": 0.0,
+        "mean_absolute_percentage_error_given_good_source": 0.0,
+        "accuracy_given_bad_source": 0.7647058823529411,
+        "mean_absolute_error_given_bad_source": 0.23529411764705882,
+        "mean_absolute_percentage_error_given_bad_source": 794752875418322.9
+      }
+    }
+  ]
+}

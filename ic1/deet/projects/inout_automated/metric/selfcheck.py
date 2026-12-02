@@ -22,12 +22,12 @@ REASON_MITIGATION = 'The abstract reports a mitigation action: dietary sulphur r
 
 def _example(abstract: str, label: bool, document_id: int | None = None):  # noqa: ANN202, FBT001
     dspy = require_dspy()
-    return dspy.Example(context=abstract, document_id=document_id, attribute_5=label).with_inputs('context')
+    return dspy.Example(context=abstract, document_id=document_id, include=int(label)).with_inputs('context')
 
 
 def _pred(decision: object, reasoning: str = ''):  # noqa: ANN202
     dspy = require_dspy()
-    return dspy.Prediction(attribute_5=decision, reasoning=reasoning)
+    return dspy.Prediction(include=decision, reasoning=reasoning)
 
 
 def _score_of(abstract: str, label: bool, decision: object, reasoning: str) -> float:
@@ -177,6 +177,9 @@ def check_feedback_format() -> None:
 def check_parse_decision() -> None:
     """Decisions parse from bools and from the accepted strings only."""
     assert parse_decision(True) is True
+    assert parse_decision(1) is True
+    assert parse_decision(0) is False
+    assert parse_decision(2) is None
     assert parse_decision(' INCLUDE ') is True
     assert parse_decision('exclude') is False
     assert parse_decision('maybe') is None

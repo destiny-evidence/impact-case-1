@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "'**Classifying temperature data**\\n\\nI\u2019m thinking about how to classify the temperature differences, especially regarding thermal deflection in engineering fuel elements. The context seems to focus more on reactor operating temperatures rather than atmospheric weather. I wonder if CCVW will need to address weather or climate agents. I believe that mere temperature from an industrial test probably shouldn\\'t be categorized under \"weather.\" I should also exclude health-related topics from this classification since it doesn\\'t apply here.'"
+}
