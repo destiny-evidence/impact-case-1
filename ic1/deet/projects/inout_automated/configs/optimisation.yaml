@@ -1,8 +1,8 @@
 # GEPA settings for a small test run (pass with --optimisation-config-path).
 optimiser: gepa
-val_fraction: 0.2   # 80/20 split of the development IDs into optimiser train / val
+val_fraction: 0.142857   # split of the development IDs into optimiser train / val
 seed: 42
-balancing_strategy: drop_excludes_random #synthesize_includes
+balancing_strategy: none #drop_excludes_random #synthesize_includes
 #balancing_config_path: configs/mutation_config.yaml   # required when balancing_strategy: synthesize_includes
 #balancing_config_path: configs/clustering_config.yaml   # required when balancing_strategy: drop_excludes_clustered
 metric: ic1.deet.projects.inout_automated.metric.metric_decision:screening_metric   # v02, decision only (v01: metric_best_balance)

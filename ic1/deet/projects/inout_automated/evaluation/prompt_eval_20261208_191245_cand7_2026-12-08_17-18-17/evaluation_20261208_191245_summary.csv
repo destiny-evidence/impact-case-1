@@ -1,0 +1,19 @@
+figure,value,definition
+documents,1000,documents in the development stage with a gold standard and a context
+evaluation stage,development,dev_val_test stage of the documents (stage in configs/evaluation.yaml)
+student model,gpt-5.6-luna,model in configs/student.yaml
+prompt source,2026-12-08_17-18-17_none_350docs candidate 7,"prompt yaml, or experiment run folder and candidate ID"
+student cost USD,0.3609,response cost of the student LM calls (litellm price map); cache hits cost 0
+student calls,1239,student LM calls made (cache hits excluded)
+student prompt tokens,2197078,prompt tokens of the student LM calls
+student completion tokens,173643,completion tokens of the student LM calls
+average correct,0.9060,share of documents where student decision equals gold (accuracy)
+precision,0.7333,TP / (TP + FP): share of INCLUDE decisions that are correct
+recall,0.6311,TP / (TP + FN): share of gold INCLUDEs found
+F1,0.6784,"harmonic mean of precision and recall (F-beta, beta = 1)"
+F2,0.6492,F-beta with beta = 2: recall weighted twice as much as precision
+#TP,77,documents with gold include and student include
+#TN,829,documents with gold exclude and student exclude
+#FP,28,documents with gold exclude and student include
+#FN,45,documents with gold include and student exclude
+#unparseable,21,documents with no parseable student decision (counted in no cell above)

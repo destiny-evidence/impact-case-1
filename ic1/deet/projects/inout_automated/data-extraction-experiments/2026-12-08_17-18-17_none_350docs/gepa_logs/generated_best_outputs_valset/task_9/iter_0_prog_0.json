@@ -1,0 +1,4 @@
+{
+    "include": true,
+    "reasoning": "\"**Classifying health impacts**\\n\\nI need to classify information concerning gas wells, leaks, and the environmental situation, particularly in relation to industrial safety. This definitely touches on fossil fuels and climate topics. There\u2019s a question of whether industrial safety is considered health-related because the rules state we're looking for health-system-related problems and interventions. However, gas leaks pose risks to human health and occupational safety, so I should include those aspects. I\u2019ll output a boolean value only.\""
+}

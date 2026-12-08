@@ -141,7 +141,7 @@ def plot_precision_recall(run: GepaRun) -> Figure:
     spot_xy = np.array(list(spots.keys())).reshape(-1, 2)
 
     fig, ax = plt.subplots(figsize=(6.5, 6))
-    lo, hi = 0.5, 1.02  # zoomed to the upper range where the candidates are
+    lo, hi = 0.3, 1.02  # zoomed to the upper range where the candidates are
     grid = np.linspace(1e-3, 1, 1000)
     placed: list[np.ndarray] = []  # iso label positions already used, to keep labels apart
     for beta, ls, name in ((1, '--', 'F1'), (2, ':', 'F2')):
