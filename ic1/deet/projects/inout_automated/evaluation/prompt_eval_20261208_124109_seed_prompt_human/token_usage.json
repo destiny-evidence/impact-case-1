@@ -1,0 +1,42 @@
+{
+  "currency": "USD",
+  "cost_source": "response cost from litellm via dspy (litellm price map)",
+  "max_cost": null,
+  "stopped_by_cost": false,
+  "models": {
+    "student": "azure/gpt-5.6-luna"
+  },
+  "by_phase_and_role": {
+    "evaluation": {
+      "student": {
+        "calls": 935,
+        "prompt_tokens": 3434283,
+        "completion_tokens": 80863,
+        "reasoning_tokens": 67788,
+        "cached_prompt_tokens": 3055050,
+        "cost": 0.25280460000000005,
+        "unpriced_calls": 0
+      }
+    }
+  },
+  "totals": {
+    "student": {
+      "calls": 935,
+      "prompt_tokens": 3434283,
+      "completion_tokens": 80863,
+      "reasoning_tokens": 67788,
+      "cached_prompt_tokens": 3055050,
+      "cost": 0.25280460000000005,
+      "unpriced_calls": 0
+    },
+    "all": {
+      "calls": 935,
+      "prompt_tokens": 3434283,
+      "completion_tokens": 80863,
+      "reasoning_tokens": 67788,
+      "cached_prompt_tokens": 3055050,
+      "cost": 0.25280460000000005,
+      "unpriced_calls": 0
+    }
+  }
+}

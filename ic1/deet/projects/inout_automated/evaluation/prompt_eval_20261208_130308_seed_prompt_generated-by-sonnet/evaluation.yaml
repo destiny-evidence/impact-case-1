@@ -1,0 +1,4 @@
+# Settings for one prompt evaluation (run_prompt_evaluation.py). The student LM is in student.yaml.
+attribute_id: 5   # column index in the gold data = "include - best balance"
+screening: true   # the student output is one boolean field called `include`
+stage: development   # dev_val_test split to classify: development, validation or test

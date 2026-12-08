@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "cost_source": "response cost from litellm via dspy (litellm price map)",
+  "max_cost": null,
+  "stopped_by_cost": false,
+  "models": {},
+  "by_phase_and_role": {},
+  "totals": {
+    "all": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 0,
+      "cost": 0,
+      "unpriced_calls": 0
+    }
+  }
+}

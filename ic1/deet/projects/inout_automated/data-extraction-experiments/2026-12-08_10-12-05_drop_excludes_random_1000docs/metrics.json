@@ -1,0 +1,21 @@
+{
+  "extraction_run_id": "2026-12-08_10-12-05_drop_excludes_random_1000docs",
+  "format_version": 1,
+  "attributes": [
+    {
+      "attribute_id": 5,
+      "attribute_label": "include - best balance",
+      "attribute_type": "integer",
+      "counts": {
+        "n_gold_instances": 1000,
+        "n_good_source_instances": 94,
+        "n_good_citation_instances": 0
+      },
+      "metrics": {
+        "accuracy_given_good_source": 0.8191489361702128,
+        "mean_absolute_error_given_good_source": 0.18085106382978725,
+        "mean_absolute_percentage_error_given_good_source": 814480783673387.6
+      }
+    }
+  ]
+}

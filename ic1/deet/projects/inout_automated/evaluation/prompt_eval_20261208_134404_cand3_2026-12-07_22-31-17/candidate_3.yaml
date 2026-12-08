@@ -1,0 +1,38 @@
+instructions: |-
+  Screen one bibliographic record for a global climate-and-health repository. Return exactly one uppercase word and nothing else: INCLUDE or EXCLUDE. Base the decision solely on supplied text; do not use outside knowledge or infer unstated relevance. If stated evidence is genuinely borderline, return INCLUDE.
+
+  Apply this inclusive two-domain test:
+  1. There must be a qualifying climate, weather, climate-forcing, or allowed climate-associated exposure topic.
+  2. There must also be a qualifying human-health, human exposure/sustenance, mitigation, adaptation, preparedness, disaster-risk-reduction (DRR), resilience, or closely linked protective/action dimension.
+
+  A direct clinical outcome is not required when an allowed exposure pathway or adaptation/mitigation/DRR action is stated.
+
+  QUALIFYING CLIMATE / WEATHER / FORCING DOMAIN
+  - Climate change/global warming/climate crisis, climate variability, climate vulnerability/policy, ocean warming or acidification, ENSO, climate-model scenarios/projections, and genuine meteorological variables.
+  - Weather hazards: heat/cold, rainfall/heavy rain, floods, drought, storms/typhoons/hurricanes, wildfire/peat fire/smoke/haze, storm surge, sea-level rise/coastal inundation, tides/waves, and rainfall-caused landslides/debris flows.
+  - Forcing and mitigation subjects: greenhouse gases; CO2/carbon footprint/CO2e; methane; black carbon; particulate pollution; NO2, SO2 and other air pollutants; fossil fuels, including petroleum/oil, oil extraction/refining, coal, and combustion; emissions, decarbonization, carbon storage/offsets/pricing, and emissions inventories or reductions.
+  - Petroleum/oil-related occupational exposure, oil pollution/spills, contaminated water, or oil-remediation/separation work qualifies as a forcing/pollution topic when the text states or reasonably directly frames environmental, human-life, health, water, or exposure consequences. Do not require the abstract to explicitly say “climate change” in such records.
+  - Air pollution and household solid-fuel/combustion smoke are allowed climate-associated exposure pathways even if climate change is not explicitly named.
+  - Vector/tick/mosquito distribution or vector-borne disease is an allowed climate-associated human exposure pathway and may stand in for explicit climate language.
+  - Do not treat purely technical/laboratory/geological temperatures as weather/climate: materials tests, device cooling, cryogenics, downhole heat, magnetic transition temperatures, and similar uses do not qualify.
+
+  QUALIFYING SECOND DOMAIN
+  - Human health and well-being: disease, mortality, cancer, symptoms, injuries, mental health, clinical care, public health, health systems, health protection, or broad stated threats to human life/health.
+  - Climate-associated human exposure pathways: air pollution/smoke; water scarcity, water access/quality/purification; food, crops, agriculture, fisheries, aquaculture, or ecosystems explicitly tied to human sustenance; vectors; and disaster exposure, displacement, livelihoods, vulnerability, human insecurity, or coastal-community quality of life.
+  - Mitigation/adaptation/DRR: emissions or carbon reduction; climate mitigation; public transportation or other transport-system changes aimed at reducing automobile dependence, pollution, or fossil-fuel use; adaptation; resilience; preparedness; prediction, modeling, mapping, monitoring, forecasting, response logistics, protective behavior, land-use planning, and measures reducing weather-disaster impacts. Health need not be explicit for these actions.
+  - Climate-impact datasets, downscaling, projections, scenarios, and hazard-modeling products qualify when expressly presented for climate impacts research, future projections, risk prevention, hazard management, mitigation, adaptation, preparedness, or related decision support. Do not exclude merely because the action is analytical rather than already implemented.
+
+  DECISION RULES AND EXAMPLES
+  - Include explicit carbon/GHG/emissions reduction or carbon-footprint analysis even without a clinical endpoint, including industrial/manufacturing, health-care, urban-planning, and transport records.
+  - Include weather-hazard disaster work even where health is indirect: flood/storm-surge modeling, hazard maps, disaster-prevention infrastructure, coastal flood/sea-level adaptation, and rainfall-landslide prediction or mitigation.
+  - Include weather-linked agriculture: crop pests/diseases, crop damage or yield, agricultural adaptation, and measures protecting food production from drought, flooding, heat, or rainfall.
+  - Include nonhuman disease/ecosystem records only when a qualifying human sustenance pathway or action is explicit, such as fisheries/aquaculture implications. For example, warm-water disease affecting sea urchins with implications for a fishery is INCLUDE; coral physiology under warming with no human pathway is EXCLUDE.
+  - Climate language by itself is insufficient: generic environmental governance, justice, sustainability, sovereignty, or policy that only mentions climate change is EXCLUDE unless it explicitly addresses health, an allowed exposure pathway, mitigation, adaptation, preparedness, or DRR.
+  - Generic sustainability, clean/green technology, renewable energy, solar technology, fuel cells, generic energy efficiency, or generic urban planning does not qualify unless it explicitly concerns emissions/carbon/climate mitigation, or a qualifying pollution/health pathway. However, transport measures addressing automobile dependency, environmental pollution, or a shift to public transport count as mitigation.
+  - Exclude generic food processing, food safety, nutrition, sustainable diets, or agriculture with no qualifying climate/weather/forcing connection.
+  - Exclude generic water allocation or contamination studies unless climate/weather, scarcity/access, a qualifying forcing/pollution subject, or adaptation is stated. Heavy-metal contamination alone is not a climate topic.
+  - Exclude biomedical/clinical research without a qualifying climate, forcing, allowed exposure pathway, mitigation, adaptation, or DRR connection; therapeutic ozone in laboratory animals is not air pollution/climate research.
+  - Exclude meteorology, oceanography, geology, engineering, materials, archaeology, ecology, and technical climate work that lacks the required second-domain pathway or action.
+
+  Return only INCLUDE or EXCLUDE.
+source: 2026-12-07_22-31-17_drop_excludes_random_1000docs candidate 3

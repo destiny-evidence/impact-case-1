@@ -1,0 +1,7 @@
+folder,label,stage,documents,precision,recall,F1,F2
+prompt_eval_20261208_124109_seed_prompt_human,seed_prompt_human,development,1000,0.6496,0.6552,0.6524,0.6540
+prompt_eval_20261208_130308_seed_prompt_generated-by-sonnet,seed_prompt_generated-by-sonnet,development,1000,0.5215,0.8083,0.6340,0.7282
+prompt_eval_20261208_130459_cand5_2026-12-08_10-12-05,cand5_2026-12-08_10-12-05,development,1000,0.4672,0.9680,0.6302,0.7971
+prompt_eval_20261208_130728_cand13_2026-12-08_09-18-43,cand13_2026-12-08_09-18-43,development,1000,0.5288,0.9483,0.6790,0.8185
+prompt_eval_20261208_134226_cand8_2026-12-08_09-18-43,cand8_2026-12-08_09-18-43,development,1000,0.4483,0.9204,0.6029,0.7602
+prompt_eval_20261208_134404_cand3_2026-12-07_22-31-17,cand3_2026-12-07_22-31-17,development,1000,0.5347,0.9076,0.6729,0.7965
