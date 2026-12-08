@@ -1,0 +1,22 @@
+optimiser: gepa
+val_fraction: 0.2
+seed: 42
+balancing_strategy: drop_excludes_random
+balancing_config_path: null
+metric: ic1.deet.projects.inout_automated.metric.metric_decision:screening_metric
+attribute_id: 5
+screening: true
+seed_prompt_path: configs\seed_prompt_naive.yaml
+gepa:
+  auto: null
+  max_full_evals: null
+  max_metric_calls: 2000
+  reflection_minibatch_size: 40
+  candidate_selection_strategy: pareto
+  use_merge: true
+  reflection_provider: azure
+  reflection_model: gpt-5.6-terra
+  reflection_temperature: 1.0
+  reflection_max_tokens: 32000
+  no_improvement_iterations: 6
+  score_threshold: null

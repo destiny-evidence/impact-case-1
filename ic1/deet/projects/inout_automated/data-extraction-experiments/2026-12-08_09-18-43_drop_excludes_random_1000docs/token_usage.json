@@ -1,0 +1,78 @@
+{
+  "currency": "USD",
+  "cost_source": "response cost from litellm via dspy (litellm price map)",
+  "max_cost": 3.0,
+  "stopped_by_cost": false,
+  "models": {
+    "student": "azure/gpt-5.6-luna",
+    "reflection": "azure/gpt-5.6-terra"
+  },
+  "by_phase_and_role": {
+    "optimise": {
+      "student": {
+        "calls": 3429,
+        "prompt_tokens": 6468926,
+        "completion_tokens": 310004,
+        "reasoning_tokens": 260122,
+        "cached_prompt_tokens": 5046452,
+        "cost": 0.8252664400000014,
+        "unpriced_calls": 0
+      },
+      "reflection": {
+        "calls": 14,
+        "prompt_tokens": 275131,
+        "completion_tokens": 23662,
+        "reasoning_tokens": 3155,
+        "cached_prompt_tokens": 0,
+        "cost": 0.9717505000000003,
+        "unpriced_calls": 0
+      }
+    },
+    "evaluate": {
+      "student": {
+        "calls": 1555,
+        "prompt_tokens": 3164525,
+        "completion_tokens": 123293,
+        "reasoning_tokens": 100682,
+        "cached_prompt_tokens": 2516671,
+        "cost": 0.3600152700000003,
+        "unpriced_calls": 0
+      }
+    }
+  },
+  "totals": {
+    "student": {
+      "calls": 4984,
+      "prompt_tokens": 9633451,
+      "completion_tokens": 433297,
+      "reasoning_tokens": 360804,
+      "cached_prompt_tokens": 7563123,
+      "cost": 1.1852817100000017,
+      "unpriced_calls": 0
+    },
+    "reflection": {
+      "calls": 14,
+      "prompt_tokens": 275131,
+      "completion_tokens": 23662,
+      "reasoning_tokens": 3155,
+      "cached_prompt_tokens": 0,
+      "cost": 0.9717505000000003,
+      "unpriced_calls": 0
+    },
+    "all": {
+      "calls": 4998,
+      "prompt_tokens": 9908582,
+      "completion_tokens": 456959,
+      "reasoning_tokens": 363959,
+      "cached_prompt_tokens": 7563123,
+      "cost": 2.157032210000002,
+      "unpriced_calls": 0
+    }
+  },
+  "gepa": {
+    "total_metric_calls": 1870,
+    "num_full_val_evals": 15,
+    "n_train": 200,
+    "n_val": 50
+  }
+}

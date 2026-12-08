@@ -1,0 +1,19 @@
+figure,value,definition
+documents,350,development documents classified
+student model,gpt-5.6-luna,model in configs/student.yaml
+seed prompt,configs/seed_prompt_human.yaml,seed_prompt_path in configs/optimisation.yaml
+student cost USD,0.0000,response cost of the student LM calls (litellm price map); cache hits cost 0
+student calls,0,student LM calls made (cache hits excluded)
+student prompt tokens,0,prompt tokens of the student LM calls
+student completion tokens,0,completion tokens of the student LM calls
+average correct,0.9029,share of documents where student decision equals gold
+average metric score,0.9143,mean optimisation metric score over all documents
+precision,0.5918,TP / (TP + FP): share of INCLUDE decisions that are correct
+recall,0.6905,TP / (TP + FN): share of gold INCLUDEs found
+F1,0.6374,"harmonic mean of precision and recall (F-beta, beta = 1)"
+F2,0.6682,F-beta with beta = 2: recall weighted twice as much as precision
+#TP,29,documents with gold include and student include
+#TN,287,documents with gold exclude and student exclude
+#FP,20,documents with gold exclude and student include
+#FN,13,documents with gold include and student exclude
+#unparseable,1,documents with no parseable student decision (counted in no cell above)

@@ -1,0 +1,13 @@
+# Settings for the clustered exclude-drawing strategy (balancing_strategy: drop_excludes_clustered).
+# Snapshotted into the train-val_splits strategy folder as balancing_config.yaml when used.
+embedding_backend: fastembed
+# English-only model (supported by fastembed). Some abstracts are not in English; if the clusters follow language,
+# try a multilingual model such as sentence-transformers/paraphrase-multilingual-mpnet-base-v2.
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+n_clusters: 6             # placeholder; at most 9. Clusters smaller than min_cluster_size are merged into the nearest one.
+min_cluster_size: 15
+min_val_per_cluster: 2    # every cluster gets at least this many excludes in val (repair step)
+pca_components: 30        # null disables PCA before KMeans
+kmeans_n_init: 10
+embedding_batch_size: 64
+top_terms: 8              # terms per cluster in cluster_summary.csv

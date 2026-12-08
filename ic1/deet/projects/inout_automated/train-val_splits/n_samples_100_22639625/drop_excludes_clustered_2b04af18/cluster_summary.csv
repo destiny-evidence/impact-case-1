@@ -1,0 +1,7 @@
+cluster,size,train_available,val_available,train_drawn,val_drawn,top_terms,top_categories,other_terms,nearest_doc_ids
+0,24,20,4,1,0,temperature; cardiovascular disease; malnutrition; migration; nitrous oxide; oil; displacement; cycling,weather; health_outcomes; health_systems_and_vulnerability,protein; patients; used; high; disease; acid; materials; cell,479148158;9753;135868650
+1,18,13,5,2,0,temperature; climate change; humidity; drought; flooding; precipitation; resilience; hospital,weather; extreme_events; climate_change,water; study; species; social; plants; management; period; pollen,1802;802401;178692345
+2,13,8,5,2,0,precipitation; oil; temperature; diesel; displacement; cfc; voc; pregnancy,weather; fossil_fuels; ozone_and_precursors,surface; sub; reaction; respectively; shown; species; chemical; thermal,492625;7418;177028685
+3,12,11,1,1,0,temperature; migration; active transport; weather; oil,weather; health_systems_and_vulnerability; mitigation,research; initiatives; making; method; digital; features; time; knowledge,8194;35400;4941841
+4,11,9,2,2,1,temperature; hospital; primary care; mortality; storm,weather; health_systems_and_vulnerability; health_outcomes,proposed; food; symptoms; characterized; paper; plant; treatment; infection,5996;651944780;7933919
+5,10,9,1,2,1,healthcare; health care; children; health system; elderly; hospital; mortality,health_systems_and_vulnerability; health_outcomes,health; access; healthcare; services; care; sector; rural; policy,49301243;3573893956;16492

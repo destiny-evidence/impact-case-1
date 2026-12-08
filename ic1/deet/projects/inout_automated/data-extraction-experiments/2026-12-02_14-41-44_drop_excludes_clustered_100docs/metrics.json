@@ -1,0 +1,27 @@
+{
+  "extraction_run_id": "2026-12-02_14-41-44_drop_excludes_clustered_100docs",
+  "format_version": 1,
+  "attributes": [
+    {
+      "attribute_id": 5,
+      "attribute_label": "include - best balance",
+      "attribute_type": "integer",
+      "counts": {
+        "n_gold_instances": 100,
+        "n_good_source_instances": 10,
+        "n_good_citation_instances": 0
+      },
+      "metrics": {
+        "accuracy": 0.88,
+        "mean_absolute_error": 0.12,
+        "mean_absolute_percentage_error": 540431955284459.5,
+        "accuracy_given_good_source": 0.9,
+        "mean_absolute_error_given_good_source": 0.1,
+        "mean_absolute_percentage_error_given_good_source": 450359962737049.6,
+        "accuracy_given_bad_source": 0.8777777777777778,
+        "mean_absolute_error_given_bad_source": 0.12222222222222222,
+        "mean_absolute_percentage_error_given_bad_source": 550439954456393.94
+      }
+    }
+  ]
+}

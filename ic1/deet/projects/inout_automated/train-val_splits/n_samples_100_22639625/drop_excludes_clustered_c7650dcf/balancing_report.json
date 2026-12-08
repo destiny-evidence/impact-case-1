@@ -1,0 +1,59 @@
+{
+  "k_effective": 3,
+  "k_requested": 6,
+  "merges": [
+    {
+      "from": 3,
+      "into": 5,
+      "size": 7
+    },
+    {
+      "from": 0,
+      "into": 4,
+      "size": 10
+    },
+    {
+      "from": 2,
+      "into": 5,
+      "size": 14
+    }
+  ],
+  "repair_moves": [],
+  "silhouette": 0.05834276514352433,
+  "train": {
+    "drawn": {
+      "0": 3,
+      "1": 3,
+      "2": 4
+    },
+    "excludes_available": 70,
+    "quota": {
+      "0": 3,
+      "1": 3,
+      "2": 4
+    },
+    "target": 10,
+    "underrepresented": []
+  },
+  "val": {
+    "drawn": {
+      "0": 0,
+      "1": 1,
+      "2": 1
+    },
+    "excludes_available": 18,
+    "quota": {
+      "0": 0,
+      "1": 1,
+      "2": 1
+    },
+    "target": 2,
+    "underrepresented": [
+      0
+    ]
+  },
+  "warnings": [
+    "Optimiser val set: cluster 0 is under-represented, with 0 excludes drawn of 9 available (an equal share is 0 or more).",
+    "Optimiser val set has 2 includes for 3 clusters, so clusters [0] get no excludes."
+  ]
+}

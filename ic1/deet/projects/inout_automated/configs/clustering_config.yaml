@@ -5,9 +5,16 @@ embedding_backend: fastembed
 # try a multilingual model such as sentence-transformers/paraphrase-multilingual-mpnet-base-v2.
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 n_clusters: 6             # placeholder; at most 9. Clusters smaller than min_cluster_size are merged into the nearest one.
-min_cluster_size: 15
-min_val_per_cluster: 2    # every cluster gets at least this many excludes in val (repair step)
+min_cluster_size: 10
+min_val_per_cluster: 1    # every cluster gets at least this many excludes in val (repair step)
 pca_components: 30        # null disables PCA before KMeans
 kmeans_n_init: 10
 embedding_batch_size: 64
 top_terms: 8              # terms per cluster in cluster_summary.csv
+# Guidance lexicon (category -> terms, relative to this file). With it, cluster_summary.csv lists the lexicon terms
+# and categories of each cluster (top_terms, top_categories) and the other terms with stop words removed (other_terms).
+lexicon_path: guidance_lexicon.yaml
+# What is clustered: `embedding` (abstract embeddings only, as before), `anchors` (similarity of each abstract to the
+# lexicon categories, so clusters follow the guidance topics) or `concat` (both; anchors scaled by anchor_weight).
+feature_mode: anchors
+anchor_weight: 1.0

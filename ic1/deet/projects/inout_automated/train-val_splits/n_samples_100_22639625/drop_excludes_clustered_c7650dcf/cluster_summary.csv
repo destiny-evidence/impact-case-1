@@ -1,0 +1,4 @@
+cluster,size,train_available,val_available,train_drawn,val_drawn,top_terms,nearest_doc_ids
+0,44,35,9,3,0,be; at; were; are; we; surface; has; can,479148158;3016;3082115
+1,25,22,3,3,1,health; services; management; were; study; research; are; data,16492;83008;61638
+2,19,13,6,4,1,were; showed; plants; species; oil; losses; study; against,9753;836386;651944780

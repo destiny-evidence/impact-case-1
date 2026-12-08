@@ -1,0 +1,178 @@
+# Guidance lexicon for the clustered exclude-drawing strategy (clustering_config.yaml: lexicon_path).
+# Category -> terms. Derived from the screening guidance as condensed in seed_prompt_generated-by-sonnet.yaml
+# (questions 2.1-2.8 and 3.1-3.2); no other source. Terms are matched case-insensitively on whole words, with an
+# optional plural "s"/"es". Edit freely: the content (not the file name) identifies the stored train/val set.
+climate_change:
+  - climate change
+  - global warming
+  - climate emergency
+  - climate crisis
+  - global heating
+  - climate disruption
+  - rising temperatures
+  - warming climate
+weather:
+  - weather
+  - temperature
+  - humidity
+  - precipitation
+  - rainfall
+  - wind
+  - atmospheric conditions
+  - meteorological
+  - thermal comfort
+climate_variability:
+  - climate variability
+  - climate variation
+  - climate anomaly
+  - el nino
+  - la nina
+  - enso
+  - north atlantic oscillation
+extreme_events:
+  - heatwave
+  - heat wave
+  - extreme heat
+  - cold spell
+  - extreme cold
+  - flood
+  - flooding
+  - drought
+  - storm
+  - hurricane
+  - cyclone
+  - typhoon
+  - landslide
+  - wildfire
+  - bushfire
+  - sea level rise
+  - extreme weather
+  - extreme rainfall
+fossil_fuels:
+  - fossil fuel
+  - coal
+  - natural gas
+  - oil
+  - petroleum
+  - crude oil
+  - diesel
+  - gasoline
+  - petrol
+  - kerosene
+  - lng
+  - fracking
+greenhouse_gases:
+  - greenhouse gas
+  - ghg
+  - carbon dioxide
+  - co2
+  - methane
+  - nitrous oxide
+  - carbon emissions
+  - hfc
+  - sf6
+  - fluorinated gas
+ozone_and_precursors:
+  - ozone
+  - tropospheric ozone
+  - ground-level ozone
+  - volatile organic compound
+  - voc
+  - chlorofluorocarbon
+  - cfc
+  - halon
+aerosols_and_particulates:
+  - particulate matter
+  - pm2.5
+  - pm10
+  - black carbon
+  - soot
+  - aerosol
+  - air pollution
+  - air pollutant
+  - smoke
+  - haze
+  - ultrafine particle
+health_outcomes:
+  - mortality
+  - morbidity
+  - hospital admission
+  - respiratory disease
+  - cardiovascular disease
+  - asthma
+  - copd
+  - injury
+  - mental health
+  - heat stroke
+  - heat-related illness
+  - skin cancer
+  - fertility
+  - pregnancy
+  - birth outcome
+vector_and_water_borne:
+  - malaria
+  - dengue
+  - chikungunya
+  - zika
+  - west nile
+  - lyme disease
+  - mosquito
+  - tick
+  - vector-borne
+  - cholera
+  - diarrhoea
+  - diarrhea
+  - waterborne
+  - leptospirosis
+  - harmful algal bloom
+food_and_nutrition:
+  - food security
+  - food insecurity
+  - undernutrition
+  - malnutrition
+  - foodborne
+  - crop yield
+  - mycotoxin
+health_systems_and_vulnerability:
+  - health system
+  - health care
+  - healthcare
+  - hospital
+  - clinic
+  - primary care
+  - vulnerable population
+  - outdoor worker
+  - elderly
+  - children
+  - displacement
+  - migration
+mitigation:
+  - mitigation
+  - renewable energy
+  - energy transition
+  - decarbonisation
+  - decarbonization
+  - low-carbon
+  - emissions reduction
+  - solar
+  - wind farm
+  - heat pump
+  - reforestation
+  - active transport
+  - cycling
+  - public transport
+  - clean cooking
+  - co-benefit
+adaptation:
+  - adaptation
+  - resilience
+  - early warning system
+  - heat action plan
+  - heat-health
+  - urban cooling
+  - flood defence
+  - disaster risk reduction
+  - nature-based solution
+  - climate-smart
+  - vector surveillance
+  - national adaptation plan

@@ -28,6 +28,8 @@ from deet.extractors.base_extractor import DataExtractionConfig
 from deet.optimisers.cli_helpers import run_optimisation_pipeline
 from deet.optimisers.config import OptimisationConfig, SeedPrompt
 
+from ic1.deet.projects.inout_automated.analyse.run import analyse
+
 PROJECT_DIR = Path(__file__).resolve().parent
 STUDENT_CONFIG_PATH = PROJECT_DIR / 'configs' / 'student.yaml'
 OPTIMISATION_CONFIG_PATH = PROJECT_DIR / 'configs' / 'optimisation.yaml'
@@ -50,6 +52,21 @@ def load_inputs() -> tuple[DataExtractionConfig, OptimisationConfig, SeedPrompt]
     return student, optimisation, seed
 
 
+def build_run_name(deet_project: DeetProject, optimisation: OptimisationConfig, user_name: str | None) -> str:
+    """
+    Build the run name: balancing strategy and number of development doc IDs, then the optional user name.
+
+    deet puts this after the timestamp, so the folder reads e.g.
+    ``2026-12-02_10-00-00_drop_excludes_clustered_100docs_test``.
+    """
+    strategy = deet_project.load_evaluation_strategy()
+    n_docs = len(strategy.get_active_ids(deet_project))
+    parts = [optimisation.balancing_strategy.value, f'{n_docs}docs']
+    if user_name:
+        parts.append(user_name)
+    return '_'.join(parts)
+
+
 def describe_inputs(
     student: DataExtractionConfig,
     optimisation: OptimisationConfig,
@@ -61,7 +78,7 @@ def describe_inputs(
     typer.echo(f'  provider: {student.provider}  model: {student.model}  max_workers: {student.max_workers}')
     typer.echo('Optimisation')
     typer.echo(f'  optimiser: {optimisation.optimiser}  metric: {optimisation.metric}  attribute_id: {optimisation.attribute_id}')
-    typer.echo(f'  val_fraction: {optimisation.val_fraction}  seed: {optimisation.seed}  balance: {optimisation.balance}')
+    typer.echo(f'  val_fraction: {optimisation.val_fraction}  seed: {optimisation.seed}  balancing: {optimisation.balancing_strategy.value}')
     typer.echo(f'  reflection: {optimisation.gepa.reflection_provider}/{optimisation.gepa.reflection_model}')
     budget = optimisation.gepa.model_dump(include={'auto', 'max_full_evals', 'max_metric_calls'}, exclude_none=True)
     typer.echo(f'  gepa budget: {budget}')
@@ -94,7 +111,10 @@ def print_token_usage(path: Path) -> None:
 
 @app.command()
 def main(
-    run_name: Annotated[str, typer.Option(help='Name appended to the run folder timestamp.')] = 'GEPA',
+    run_name: Annotated[
+        str | None,
+        typer.Option(help='Optional extra name appended after the balancing strategy and doc count in the run folder name.'),
+    ] = None,
     dry_run: Annotated[bool, typer.Option(help='Load and check the configs, then stop without optimising.')] = False,
     max_cost: Annotated[
         float | None,
@@ -111,20 +131,25 @@ def main(
         typer.secho(f'Could not load configs: {e}', fg=typer.colors.RED, err=True)
         raise typer.Exit(code=1) from e
 
+    deet_project = DeetProject.load(project_dir=PROJECT_DIR)
+    full_run_name = build_run_name(deet_project, optimisation, run_name)
+
     describe_inputs(student, optimisation, seed, max_cost)
+    typer.echo(f'  run name: {full_run_name}')
     if dry_run:
         typer.echo('Dry run: configs are valid, nothing optimised.')
         return
 
     artefacts = run_optimisation_pipeline(
-        deet_project=DeetProject.load(project_dir=PROJECT_DIR),
+        deet_project=deet_project,
         optimisation_config_path=OPTIMISATION_CONFIG_PATH,
         config_path=STUDENT_CONFIG_PATH,
-        run_name=run_name,
+        run_name=full_run_name,
         max_cost=max_cost,
     )
     typer.echo(f'Optimisation run finished: {artefacts.run_id}')
     print_token_usage(artefacts.token_usage)
+    analyse(artefacts.base_dir)
 
 
 if __name__ == '__main__':

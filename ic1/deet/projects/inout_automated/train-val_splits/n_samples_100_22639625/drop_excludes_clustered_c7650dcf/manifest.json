@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "strategy": "drop_excludes_clustered",
+  "seed": 42,
+  "val_fraction": 0.2,
+  "source_stage": "development",
+  "attribute_id": 5,
+  "screening": true,
+  "stratified_on_attribute_id": 5,
+  "strategy_params": {
+    "config": {
+      "embedding_backend": "fastembed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "n_clusters": 6,
+      "min_cluster_size": 15,
+      "min_val_per_cluster": 2,
+      "pca_components": 30,
+      "kmeans_n_init": 10,
+      "embedding_batch_size": 64,
+      "top_terms": 8
+    },
+    "code_version": 1
+  },
+  "n_documents": 100,
+  "n_synthetic": 0,
+  "snapshot_hash": "22639625",
+  "params_hash": "c7650dcf",
+  "created_at": "2026-12-02T14:42:13+00:00"
+}

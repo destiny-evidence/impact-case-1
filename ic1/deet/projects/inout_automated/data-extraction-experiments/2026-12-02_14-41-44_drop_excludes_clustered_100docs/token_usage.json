@@ -1,0 +1,67 @@
+{
+  "currency": "USD",
+  "cost_source": "response cost from litellm via dspy (litellm price map)",
+  "max_cost": 2.0,
+  "stopped_by_cost": false,
+  "models": {
+    "reflection": "azure/gpt-5.6-terra",
+    "student": "azure/gpt-5.6-luna"
+  },
+  "by_phase_and_role": {
+    "optimise": {
+      "reflection": {
+        "calls": 8,
+        "prompt_tokens": 120416,
+        "completion_tokens": 15163,
+        "reasoning_tokens": 3673,
+        "cached_prompt_tokens": 0,
+        "cost": 0.4829840000000001,
+        "unpriced_calls": 0
+      },
+      "student": {
+        "calls": 350,
+        "prompt_tokens": 688851,
+        "completion_tokens": 16988,
+        "reasoning_tokens": 11682,
+        "cached_prompt_tokens": 496741,
+        "cost": 0.07829542000000002,
+        "unpriced_calls": 0
+      }
+    }
+  },
+  "totals": {
+    "reflection": {
+      "calls": 8,
+      "prompt_tokens": 120416,
+      "completion_tokens": 15163,
+      "reasoning_tokens": 3673,
+      "cached_prompt_tokens": 0,
+      "cost": 0.4829840000000001,
+      "unpriced_calls": 0
+    },
+    "student": {
+      "calls": 350,
+      "prompt_tokens": 688851,
+      "completion_tokens": 16988,
+      "reasoning_tokens": 11682,
+      "cached_prompt_tokens": 496741,
+      "cost": 0.07829542000000002,
+      "unpriced_calls": 0
+    },
+    "all": {
+      "calls": 358,
+      "prompt_tokens": 809267,
+      "completion_tokens": 32151,
+      "reasoning_tokens": 15355,
+      "cached_prompt_tokens": 496741,
+      "cost": 0.5612794200000001,
+      "unpriced_calls": 0
+    }
+  },
+  "gepa": {
+    "total_metric_calls": 356,
+    "num_full_val_evals": 9,
+    "n_train": 20,
+    "n_val": 4
+  }
+}

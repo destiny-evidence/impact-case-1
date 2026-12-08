@@ -1,0 +1,17 @@
+# Student LM for the optimisation run (pass with --config-path).
+provider: azure
+model: gpt-5.6-luna
+# temperature: 0.1
+max_tokens: null
+max_context_tokens: 32000
+max_workers: 8
+default_context_type: abstract_only
+truncate_on_overflow: false
+prompt_config:
+  # Replaced by the seed prompt during optimisation; kept so the config validates.
+  system_prompt: |
+    You are screening academic documents for eligibility. Answer each yes/no question from the provided document 
+    only, and return one JSON object keyed by "include", reasoning and additional_text.
+dynamic_json_schema: true
+include_reasoning: true
+include_additional_text: true

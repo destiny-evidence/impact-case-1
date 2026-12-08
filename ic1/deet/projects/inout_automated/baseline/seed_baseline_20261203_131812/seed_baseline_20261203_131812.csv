@@ -1,0 +1,420 @@
+document_id,gold_standard,student_decision,correct,outcome,metric_score,metric_feedback
+582288464,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2881444016,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+78958,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+802401,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change, global warming); §2.2 weather (temperature, temperatures); §2.4 climate-related extreme events (heat waves); health: CCHE 1 air quality (pollen); CCHE 4 heat stress / UV (heat stress); §3.2b adaptation action (vulnerabilities); link: tight.
+Likely rule missed: §3.1: animal or in-vitro outcomes are not human health; include animal studies only via mitigation, food security or human health."
+68335678,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+521359478,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+558553,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+22339,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+6365261,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6994644,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+815689216,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+997047,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5996,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+712110,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5471,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3522,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4686393638,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9587,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+596984,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2929,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+38182,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3186494320,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4658342,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+212484,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+177028685,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+33511484,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+3627,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+647745619,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+58922843,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4047410,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (weather); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+83407,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+63408,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+927648283,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.2 weather (temperature); health: none; link: none.
+Human flags: abstract_incomplete.
+Likely rule missed: The abstract is short or incomplete (human coders flagged it as incomplete too). Guidance: decide from what is available and, if in doubt, INCLUDE."
+4082571503,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+836386,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+92690831,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5163486702,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+24113701,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30801,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4255,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+83008,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7457330,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1516253,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (rainfall, precipitation); §2.4 climate-related extreme events (storm); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract. Your reasoning relied on content not in the abstract (§3.2b adaptation action); decide only from the abstract."
+19966,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature); §2.6 greenhouse gases (methane, carbon dioxide); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+93858,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1447017,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9492,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+3322946278,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7338834,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+34172,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4730636120,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1378,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1680444,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+60023523,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3634593,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+75313,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+55028098,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7036,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5417026,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4982,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+79999452,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+51599178,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1677110707,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2080,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+35400,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+21497823,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5204184321,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+377961,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+85383,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature, atmospheric pressure); §2.5 fossil fuels (oil); §2.6 greenhouse gases (co2, ch4); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+1015,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+278684268,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+590446040,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1693943,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+566051,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+61638,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+44493873,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7064,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6476,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.1 climate change (climate change); health: §3.1 direct health outcome (fertility, health); link: loose.
+Likely rule missed: The adjudicated label is INCLUDE. Re-check whether a climate/forcing factor and a health, health-system, mitigation or adaptation aspect are connected in the abstract."
+4136132,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1469,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2244677359,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30610,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+889575517,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+506594,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+323408018,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.6 greenhouse gases (co2); §2.7 ozone-related forcing agents (chlorofluorocarbons, cfcs); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+5133340359,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7933919,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+32196041,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2445983747,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3745,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+353556,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+60092,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+67548,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6462,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3477260206,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4530077023,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (wind speed); health: §3.2a mitigation action (wind energy, wind farms); link: mitigation.
+Likely rule missed: Your reasoning relied on content not in the abstract (§2.5 fossil fuels, §2.6 greenhouse gases); decide only from the abstract."
+104858254,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4386165423,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+11097330,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+19235,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1357640889,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+64674,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+754826,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+51819537,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4376,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3082115,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+65355,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9808623,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+347011,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.8 aerosols / particulate matter / air pollution (pm2.5, air pollution); health: CCHE 1 air quality (air pollution); §3.1 direct health outcome (health); link: loose.
+Likely rule missed: §3.1: indirect health outcomes via exposure pathways (CCHE 1 air quality) count as health even without a clinical outcome."
+884154561,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3390026142,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+106849,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+554363356,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+893154889,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+852650,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature); health: §3.2a mitigation action (solar energy); link: mitigation.
+Likely rule missed: Your reasoning relied on content not in the abstract (§2.5 fossil fuels); decide only from the abstract."
+257505781,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+32922,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7418,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30983921,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+74529645,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+86824372,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change); §2.6 greenhouse gases (greenhouse gas); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+8876,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1412,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+23358,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+84065,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5737,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4590682663,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1947028944,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.5 fossil fuels (petroleum, oil); health: §3.1 direct health outcome (death, cancer); link: tight.
+Likely rule missed: §3.1: the abstract directly links a climate factor to a health aspect: ""Death certificates from the period 1960 to 1975 for Louisiana were surveyed for lung cancer deaths and noncancer deaths among people employed in petroleum mining and refining to determine if there wer"". A stated health impact of a climate/forcing factor qualifies."
+612000,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+73841,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3166273,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+48035405,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+24714391,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+49301243,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+917063435,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1508,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1638874512,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+379644011,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+2727236785,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5004377118,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+765198,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+178692345,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+72128,false,,false,unparseable,0.0000,Student LM call failed: [azure/gpt-5.6-luna] The response was filtered due to the prompt triggering Azure OpenAI’s content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766 (content_filter)
+1669761,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+448392700,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+47342667,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+184493,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+8463,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7749270,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2636,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+29838,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+24718,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4731717,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+17846,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1726091,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2837763439,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2251477,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.2 weather (weather, temperatures); health: §3.1 direct health outcome (disease, epidemiology); link: loose.
+Likely rule missed: The adjudicated label is INCLUDE. Re-check whether a climate/forcing factor and a health, health-system, mitigation or adaptation aspect are connected in the abstract."
+31154,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+288888583,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7628840,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2347708,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2986,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+288058697,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6689,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6025236,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: none; health: §3.2a mitigation action (renewable, photovoltaic); link: mitigation.
+Likely rule missed: No climate, weather or forcing-agent factor (§2.1–2.8) appears in the abstract. Your reasoning relied on content not in the abstract (§2.1 climate change, §2.5 fossil fuels); decide only from the abstract."
+5779183,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2193612884,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+3304735613,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+704433831,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+576361,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+115451007,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+926700823,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4594989,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+42411020,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3081124973,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+149753415,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+26613,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+228059,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+398109773,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+53144,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change); health: none; link: none, climate only in opening sentence.
+Likely rule missed: Climate and health are only co-mentioned, never linked; climate appears only in the opening/background sentence. The record must discuss a health impact of the climate factor, or a mitigation/adaptation action. No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract."
+1336477806,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+42217886,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+382503560,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature); health: §3.1 direct health outcome (patient); link: loose.
+Likely rule missed: Climate and health are only co-mentioned, never linked. The record must discuss a health impact of the climate factor, or a mitigation/adaptation action."
+35705,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+64427,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+72336610,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3324,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+479148158,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1144090637,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+16492,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+71169918,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1735207144,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.1 climate change (climate change); health: none; link: none.
+Likely rule missed: The adjudicated label is INCLUDE. Re-check whether a climate/forcing factor and a health, health-system, mitigation or adaptation aspect are connected in the abstract."
+184770,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+67520021,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+352501,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+63776,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature, humidity); health: §3.1 direct health outcome (health, diseases); link: tight.
+Likely rule missed: The adjudicated label is EXCLUDE. Re-check whether the climate–health connection is substantive rather than incidental or hypothetical."
+85722109,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+597949,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+5966,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+5220687338,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+8194,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+8375804,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+10982,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+73527,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature); health: none; link: none.
+Likely rule missed: No health, health-system, exposure-pathway, mitigation or adaptation aspect (§3) appears in the abstract. Your reasoning relied on content not in the abstract (§2.1 climate change, §3.2b adaptation action); decide only from the abstract."
+37559216,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6633,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+492625,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+923566,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.1 climate change (climate change); §2.8 aerosols / particulate matter / air pollution (air pollution); health: CCHE 1 air quality (air pollution); CCHE 7 water quality and quantity (water quality); link: loose.
+Likely rule missed: Your reasoning expressed doubt but excluded; the guidance says: if in doubt, INCLUDE. §3.1: indirect health outcomes via exposure pathways (CCHE 1 air quality, CCHE 7 water quality and quantity) count as health even without a clinical outcome."
+2291539395,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+41550175,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (warming climate); §2.3 climate variability (el niño); health: §3.1 direct health outcome (health); §3.2a mitigation action (climate mitigation); §3.2b adaptation action (resilience, vulnerability); link: mitigation.
+Likely rule missed: The adjudicated label is EXCLUDE. Re-check whether the climate–health connection is substantive rather than incidental or hypothetical."
+839392,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+767348,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6743859,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+61969995,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.5 fossil fuels (solid fuel); §2.8 aerosols / particulate matter / air pollution (air pollution); health: CCHE 1 air quality (household air); §3.1 direct health outcome (copd, disease); link: loose.
+Human flags: abstract_incomplete.
+Likely rule missed: The abstract is short or incomplete (human coders flagged it as incomplete too). Guidance: decide from what is available and, if in doubt, INCLUDE. §3.1: indirect health outcomes via exposure pathways (CCHE 1 air quality) count as health even without a clinical outcome."
+70538405,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+531683,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7413,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30763,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3573893956,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+762213666,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+689566341,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+904159,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change); health: §3.2a mitigation action (climate change mitigation); link: mitigation.
+Likely rule missed: The adjudicated label is EXCLUDE. Re-check whether the climate–health connection is substantive rather than incidental or hypothetical."
+1768235446,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9407071,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7589,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+36189160,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+35420,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9691,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+951802536,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (temperature, humidity); health: CCHE 3 food supply and safety (dairy); CCHE 4 heat stress / UV (heat stress); link: loose.
+Likely rule missed: §2.3 note: normal seasonal variation is not climate variability unless described as changed from normal. Climate and health are only co-mentioned, never linked. The record must discuss a health impact of the climate factor, or a mitigation/adaptation action."
+880504,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+90213,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+62281806,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2588187491,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+36523,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+4589,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+2262620,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+113873,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+631890,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1002185913,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2444431,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+23577000,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+75098,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2473095,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+42954278,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+94153,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+89944,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+955061004,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3008215356,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+69945390,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6380196,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4761238,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3085274,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3968,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6663857,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+12746173,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1213702094,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2191748104,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2069995706,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1999202,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+10417,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+480997315,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+135868650,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+15001882,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1153168112,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+756406212,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+77731396,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4896059701,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+80798143,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3640,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+865289,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+82766132,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.2 weather (weather); health: CCHE 7 water quality and quantity (water quality, waterborne); §3.1 direct health outcome (mortality, health); link: tight.
+Likely rule missed: The adjudicated label is EXCLUDE. Re-check whether the climate–health connection is substantive rather than incidental or hypothetical."
+2316343,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4323715220,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30811,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9364889,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7864,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+78177130,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+29931,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+67041,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1606,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+828387,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6114248,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+651944780,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+527318,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+968389,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+30743278,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+46574197,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+66093,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+411265159,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1439120078,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+1209269,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+47914,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1365310,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+939836579,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: not assessed (non-English, empty or flagged language).
+Human flags: abstract_incomplete.
+Likely rule missed: The abstract is short or incomplete (human coders flagged it as incomplete too). Guidance: decide from what is available and, if in doubt, INCLUDE. §3.1: indirect health outcomes via exposure pathways (CCHE 3 food supply and safety, CCHE 5 social factors) count as health even without a clinical outcome."
+6236,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3670,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4144186168,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+18183706,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+969074,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+37705,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9983187,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+61720,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.6 greenhouse gases (greenhouse gases); health: §3.1 direct health outcome (health); link: tight.
+Likely rule missed: §3.1: the abstract directly links a climate factor to a health aspect: ""Soil pollution is one of the major worry among all because soil contamination can harm the humans by consumption of food grown in polluted soil or it can cause infertility to soil and lower the produc"". A stated health impact of a climate/forcing factor qualifies."
+67321494,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2734799951,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+23748986,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+459424802,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+16250063,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4887187767,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+669645396,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+247219,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+288732383,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9282798,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1277924427,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+742549264,false,true,false,FP,0.2000,"Outcome: FALSE POSITIVE (you said INCLUDE; adjudicated label EXCLUDE). Score 0.20.
+Abstract signals: climate: §2.1 climate change (climate change); §2.3 climate variability (climate variability); health: §3.2b adaptation action (adaptation policy, ssp2); link: tight.
+Likely rule missed: The adjudicated label is EXCLUDE. Re-check whether the climate–health connection is substantive rather than incidental or hypothetical."
+4025351,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+98456291,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+7441,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+18790,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+22606,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+644558341,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2936,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: none; health: CCHE 3 food supply and safety (food system); link: none.
+Likely rule missed: §3.1: indirect health outcomes via exposure pathways (CCHE 3 food supply and safety) count as health even without a clinical outcome."
+2882648,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+4941841,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1748642855,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+8258,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6115,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3821959,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+33752,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+39030594,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2541,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+867022,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.5 fossil fuels (coal); health: CCHE 3 food supply and safety (fisheries); CCHE 7 water quality and quantity (water supply, water quality); link: tight.
+Likely rule missed: §3.1: the abstract directly links a climate factor to a health aspect: ""It has historically been affected by coal extraction, urbanisation, and industrial discharges, activities that generate significant impacts on ecosystem health, such as decreased water quality, habita"". A stated health impact of a climate/forcing factor qualifies. §3.1: indirect health outcomes via exposure pathways (CCHE 3 food supply and safety, CCHE 7 water quality and quantity) count as health even without a clinical outcome."
+943706594,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3864872473,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+9580,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+6507,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+38170158,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1802,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2601447,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+3988448434,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+4061837532,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+2179,true,true,true,TP,1.0000,Outcome: TRUE POSITIVE (you said INCLUDE; adjudicated label INCLUDE). Score 1.00. Correct.
+9753,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+82816,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+13300,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+104911684,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+983738532,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+334559,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+1151120,true,false,false,FN,0.0000,"Outcome: FALSE NEGATIVE (you said EXCLUDE; adjudicated label INCLUDE). Score 0.00.
+Abstract signals: climate: §2.2 weather (meteorologically, meteorological); §2.4 climate-related extreme events (cyclone); §2.8 aerosols / particulate matter / air pollution (pm2.5, pm10); health: CCHE 1 air quality (air quality); link: tight.
+Likely rule missed: §3.1: the abstract directly links a climate factor to a health aspect: ""These results indicate that understanding the meteorological relevance of high PM2.5 episodes could provide insight for establishing a strategy to control urban air quality."". A stated health impact of a climate/forcing factor qualifies. §2.4: extreme events count without any stated link to climate change. §3.1: indirect health outcomes via exposure pathways (CCHE 1 air quality) count as health even without a clinical outcome."
+3016,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.
+81360831,false,false,true,TN,1.0000,Outcome: TRUE NEGATIVE (you said EXCLUDE; adjudicated label EXCLUDE). Score 1.00. Correct.

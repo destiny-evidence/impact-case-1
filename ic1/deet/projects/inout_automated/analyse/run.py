@@ -16,8 +16,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from ic1.deet.projects.inout_automated.analyse.load import EXPERIMENTS_DIR, GepaRun, load_run
-from ic1.deet.projects.inout_automated.analyse.plots import plot_front, plot_heatmap, plot_iterations, plot_progress
+from ic1.deet.projects.inout_automated.analyse.load import GepaRun, load_run
+from ic1.deet.projects.inout_automated.analyse.plots import plot_heatmap, plot_iterations, plot_precision_recall, plot_progress
 
 
 def analyse(run_dir: Path | str | None = None, show: bool = False) -> GepaRun:
@@ -28,8 +28,8 @@ def analyse(run_dir: Path | str | None = None, show: bool = False) -> GepaRun:
     figures = {
         'progress': plot_progress(run),
         'iterations': plot_iterations(run),
-        'pareto_front': plot_front(run),
         'valset_heatmap': plot_heatmap(run),
+        'precision_recall': plot_precision_recall(run),
     }
     for name, fig in figures.items():
         fig.savefig(out / f'{name}.png', dpi=150)
@@ -52,10 +52,7 @@ def _called_from_console() -> bool:
 
 if __name__ == '__main__':
     if _called_from_console():
-        folder = input('Run folder name (inside data-extraction-experiments/): ').strip().strip('"\'')
-        if not folder:
-            msg = 'No run folder name given'
-            raise ValueError(msg)
-        analyse(EXPERIMENTS_DIR / folder, show=True)
+        # No prompt: analyse the newest run in data-extraction-experiments/ and show the figures.
+        analyse(show=True)
     else:
         analyse(sys.argv[1] if len(sys.argv) > 1 else None)

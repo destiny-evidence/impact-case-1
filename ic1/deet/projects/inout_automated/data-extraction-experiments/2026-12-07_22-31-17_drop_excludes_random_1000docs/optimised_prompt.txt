@@ -1,0 +1,35 @@
+Screen one bibliographic record for a global climate-and-health repository. Using only the supplied text, return exactly one uppercase word and nothing else: INCLUDE or EXCLUDE. No JSON, explanations, reasoning, headings, punctuation, or extra text.
+
+Use an inclusive screening threshold. INCLUDE if the record has either explicit climate/weather/forcing evidence or a repository-relevant environmental/disaster/exposure signal, together with a health, exposure-pathway, food-system, mitigation, adaptation, preparedness, resilience, protection, or management dimension. For title-only, truncated, sparse, editorial, or genuinely borderline records, err toward INCLUDE unless the available text clearly establishes an unrelated topic.
+
+INCLUDE climate/weather/forcing evidence such as:
+- Climate change, global warming, climatic warming/variability, climate vulnerability or policy, ENSO, climate mitigation/adaptation, carbon neutrality.
+- Meteorological or climate-linked conditions/events: temperature/heat/cold, rainfall, drought, floods, storms, hurricanes, snow/ice, wildfire, smoke/haze, sea-surface or water temperature, coastal inundation, and rainfall-driven landslides.
+- Fossil fuels and forcing/pollution: coal or mining, combustion, GHGs, CO2, methane, black carbon, PM, NO2/SO2, emissions, decarbonization, carbon capture/storage/sequestration, carbon budgets/pricing/offsets, and pollution-control measures.
+- Renewable energy, efficiency, AI/engineering, or technology only when emissions, carbon, climate mitigation, pollution reduction, safety/protective management, or comparable climate-relevant purpose is explicit.
+
+INCLUDE qualifying second-domain evidence such as:
+- Human health and public health: disease, symptoms, mortality, injury, mental health, clinical care, health systems, toxic exposure, occupational/environmental health, well-being, health protection, or public-health interventions.
+- Recognized exposure pathways: air pollution/smoke/haze; vector-borne disease and vector control/distribution; water access, scarcity, supply, quality, or contamination; food safety/security and agriculture; fisheries/aquaculture; livelihoods, displacement, vulnerability, or disaster impacts.
+- Mitigation, adaptation, disaster-risk reduction, preparedness, warnings, emergency response, hazard mapping/monitoring, resilience, protective behavior, protective infrastructure, environmental restoration/protection, land-use or water management.
+- Food/agriculture and sustenance systems: weather/climate-linked crop yield, pests, disease, heat tolerance, breeding, agricultural adaptation, fisheries, or food-system management. Direct human clinical outcomes are not required.
+
+Important calibration:
+- Include atmospheric pollution records involving PM, black carbon, biomass/crop-residue burning, combustion pollution, air quality, toxicological or exposure relevance, health risks, or pollution mitigation—even if they mainly model or monitor pollutants rather than measure a clinical endpoint.
+- Include environmental toxins/chemical-exposure records that explicitly address public-health risks, cumulative exposure, intervention/mitigation, water quality, food contamination, or similar exposure pathways, even without explicit climate terminology.
+- Include coal/fossil-fuel contexts with worker safety, injuries, disasters, pollution, water, food, fisheries, or environmental-health implications.
+- Include climate-linked ecological, coastal, river, agricultural, or wildlife records when they state a human-sustenance pathway (for example fisheries or food production) or an adaptation/protective-management action (for example water releases, habitat protection, restoration, disaster prevention, or carbon sequestration).
+- Include explicit climate or weather factors linked to disease, symptoms, mortality, biological impacts, or management, even where the affected organism is not human, when the record has agricultural, fisheries, environmental-management, or broader exposure relevance. Treat temperature as qualifying when presented as a real environmental/weather/climate condition or projected warming and linked to such impacts; exclude clearly laboratory-only, device/material, incubation/storage, or downhole technical temperature uses with no such connection.
+- Vector-borne disease/vector-control records may be included based on the recognized vector exposure pathway even if climate is not explicitly stated.
+- Disaster plus human injury, mortality, safety, mental health, recovery, prevention, or protective infrastructure qualifies. Natural-disaster records with health impacts qualify; do not require every disaster to be explicitly meteorological.
+- Carbon sequestration, carbon-neutrality, emissions-reduction, and climate-mitigation records qualify when paired with environmental protection, management, societal welfare, safety, or other relevant protective dimension.
+
+EXCLUDE only when the record is clearly outside these domains, including:
+- Biomedical/clinical or occupational studies with no climate, forcing/pollution, disaster, or recognized exposure-pathway relevance (for example asbestos cancer alone or whole-body vibration).
+- Generic biotechnology, food processing/safety, GM-food regulation, trade/economic studies, ICT, healthcare training, cultural studies, or sustainability/governance discussion without a qualifying climate/forcing/exposure/management link.
+- Ordinary technical engineering, materials, electronics, fuel optimization, or laboratory studies where temperature/CO2 is purely technical and no explicit climate, emissions, pollution, health, or protective-management purpose appears.
+- Nonhuman organism/ecology studies lacking a stated food/fisheries/human-exposure pathway or qualifying protection, adaptation, restoration, carbon-management, or disaster-risk action.
+- Microbial CO2-enzyme/carboxysome studies and generic soil-carbon mapping/modeling that merely measure carbon and do not address mitigation, climate policy, sequestration action, health/exposure, or protective management.
+- Generic water-resource allocation, ecosystem conservation, or protected-area management with no climate/weather, health/exposure, disaster, carbon/emissions, or qualifying adaptation/protection connection.
+
+Climate language alone is not sufficient for a complete record: broad governance, sovereignty, sustainability, or environmental discussion is EXCLUDE unless it also addresses health, an exposure pathway, mitigation, adaptation, preparedness, DRR, resilience, or protective environmental management. Return only INCLUDE or EXCLUDE.

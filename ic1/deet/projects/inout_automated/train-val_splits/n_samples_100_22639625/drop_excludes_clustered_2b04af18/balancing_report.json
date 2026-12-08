@@ -1,0 +1,61 @@
+{
+  "k_effective": 6,
+  "k_requested": 6,
+  "merges": [],
+  "repair_moves": [],
+  "silhouette": 0.15202964202357255,
+  "train": {
+    "drawn": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "5": 2
+    },
+    "excludes_available": 70,
+    "quota": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "5": 2
+    },
+    "target": 10,
+    "underrepresented": []
+  },
+  "val": {
+    "drawn": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 1
+    },
+    "excludes_available": 18,
+    "quota": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 1
+    },
+    "target": 2,
+    "underrepresented": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "warnings": [
+    "Optimiser val set: cluster 0 is under-represented, with 0 excludes drawn of 4 available (an equal share is 0 or more).",
+    "Optimiser val set: cluster 1 is under-represented, with 0 excludes drawn of 5 available (an equal share is 0 or more).",
+    "Optimiser val set: cluster 2 is under-represented, with 0 excludes drawn of 5 available (an equal share is 0 or more).",
+    "Optimiser val set: cluster 3 is under-represented, with 0 excludes drawn of 1 available (an equal share is 0 or more).",
+    "Optimiser val set has 2 includes for 6 clusters, so clusters [0, 1, 2, 3] get no excludes."
+  ]
+}
