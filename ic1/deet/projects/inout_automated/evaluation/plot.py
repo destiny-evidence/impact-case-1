@@ -4,16 +4,17 @@ Performance overview of the prompt evaluations: precision (y) against recall (x)
 Reads the *_summary.csv of each run folder in evaluation/ (written by run_prompt_evaluation.py).
 Folders without a summary (a run that did not finish) are skipped with a warning.
 
-Each evaluation gets its own colour. Colours follow the categorical palette in its fixed order, and the
-order is by folder name, so adding a run does not repaint the others. The marker shows the balancing
-strategy (DER, DEC, SI, ...), and a seed prompt has a diamond. Iso-F1 (dashed) and iso-F2 (dotted) lines
-show the level sets.
+Each category has its own marker: one per balancing strategy (N, RI, DER, DEC, SI), and a hollow square for a
+seed prompt. Within a category the evaluations take the colours of the categorical palette in turn, in folder
+name order, and the palette cycles after eight. Iso-F1 (dashed) and iso-F2 (dotted) lines show the level sets.
 
 The legend lists the evaluations sorted by name (numbers compared as numbers, so cand3 comes before cand13).
-Each entry is two lines: the name, then the timestamp. A candidate's name is its balancing key and train
-set size, e.g. DER1000 for drop_excludes_random with 1000 docs, then the candidate, and the timestamp is the
-extraction experiment's (DER1000_cand5 / 2026-12-08_10-12-05). A seed prompt has no extraction experiment,
-so its name is the seed and its timestamp is the evaluation's (seed_prompt_human / 20261208_124109).
+A candidate has two lines: balancing acronym, include ratio r (not for balancing none), train examples and
+candidate number, then the extraction experiment's timestamp, e.g. "DER, r=0.5, 1000 train examples, cand 5" over
+"2026-12-08_10-12-05". The strategy and ratio are read from the experiment folder's optimisation_config.yaml
+(r defaults to 0.5 when the config gives none); the train examples and timestamp come from its folder name.
+The plot title gives the evaluated set and its number of examples from the summaries, which must all agree. A seed prompt has no experiment, so its legend entry is just the name of its prompt yaml
+(e.g. human, from seed_prompt_human), without a timestamp.
 
 The figure (performance_overview.png) and the plotted values (performance_overview.csv) are written
 directly into evaluation/. By default they overwrite the previous ones. --new appends a timestamp to the
@@ -30,6 +31,7 @@ Run from the repo root:
 import csv
 import re
 import warnings
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -39,19 +41,29 @@ from typing import Annotated
 import matplotlib.pyplot as plt
 import numpy as np
 import typer
+import yaml
 from matplotlib.figure import Figure
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 EVALUATION_DIR = PROJECT_DIR / 'evaluation'
+EXPERIMENTS_DIR = PROJECT_DIR / 'data-extraction-experiments'
+PACKAGE_PREFIX = 'ic1.deet.projects.inout_automated.'  # stripped from the metric module path in optimisation_config.yaml
 FIGURE_NAME = 'performance_overview'
+DEFAULT_INCLUDE_RATIO = 0.5  # used when optimisation_config.yaml does not give include_ratio
 RUN_FOLDER = re.compile(r'^prompt_eval_(\d{8}_\d{6})_(.+)$')
-# Experiment run folder in data-extraction-experiments/, e.g. 2026-12-08_10-12-05_drop_excludes_random_1000docs
-EXPERIMENT_RUN = re.compile(r'^(?P<timestamp>\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})_(?P<strategy>.+)_(?P<docs>\d+)docs$')
+# Prompt source of a candidate, as written by run_prompt_evaluation.py: "<experiment run folder> candidate <n>"
+PROMPT_SOURCE = re.compile(r'^(?P<run>\S+) candidate (?P<candidate>\d+)$')
+# Timestamp leading an experiment run folder, e.g. 2026-12-08_10-12-05
+EXPERIMENT_TIMESTAMP = re.compile(r'^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}')
+# Train examples in an experiment run folder name, e.g. 2026-12-08_10-12-05_drop_excludes_random_1000docs_v3_fp01_fn02
+TRAIN_EXAMPLES = re.compile(r'_(\d+)docs(?=_|$)')
 # Categorical slots of the reference palette (palette.md), light surface, in their fixed order.
 SERIES_COLOURS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
-# Marker by balancing key (see _legend_parts); '' is a seed prompt, which has no experiment run.
-STRATEGY_MARKERS = {'': 'D', 'DER': 'o', 'DEC': 's', 'SI': '^', 'N': 'P'}  # N: none (no balancing)
+# Marker by balancing acronym (see _acronym). The five strategies of deet's BalancingStrategy.
+STRATEGY_MARKERS = {'N': 'P', 'RI': 'v', 'DER': 'o', 'DEC': '^', 'SI': 'D'}
 UNKNOWN_STRATEGY_MARKER = 'X'  # a balancing strategy not listed above: add it to STRATEGY_MARKERS
+SEED_MARKER = 's'  # a seed prompt: a square with no fill, only the border
+AXIS_LIMITS = (0.2, 1.01)  # fixed on both axes, so figures are comparable
 SURFACE = '#ffffff'
 INK = '#191919'
 INK_SECONDARY = '#666666'
@@ -68,11 +80,15 @@ class Result:
     folder: str
     timestamp: str
     label: str  # folder name after the timestamp
-    balancing: str  # balancing key of the experiment run, e.g. DER; '' if the prompt is not from a run
-    train_docs: str  # train set size of the experiment run, e.g. 1000; '' if none
-    run_timestamp: str  # timestamp of the experiment run, e.g. 2026-12-08_10-12-05; '' if none
+    balancing: str  # balancing acronym of the experiment run, e.g. DER; '' for a seed prompt
+    ratio: float | None  # include ratio r of the experiment run; None for balancing none and for a seed prompt
+    candidate: str  # candidate number in the experiment run; '' for a seed prompt
+    train_examples: str  # train examples of the experiment run, from its folder name, e.g. 1000; '' for a seed prompt
+    metric: str  # metric module of the experiment run, e.g. metric_v3.metric; '' for a seed prompt
+    prompt_name: str  # name of the seed prompt yaml, e.g. seed_prompt_human; '' for a candidate
+    run_timestamp: str  # timestamp of the experiment run, e.g. 2026-12-08_10-12-05; '' for a seed prompt
     stage: str
-    documents: str
+    documents: str  # number of examples the evaluation used
     precision: float
     recall: float
     f1: float
@@ -87,19 +103,31 @@ def _float(value: str | None) -> float:
         return float('nan')
 
 
-def experiment_run(experiment_run_folder: str) -> tuple[str, str, str]:
-    """
-    Balancing key, train set size and timestamp of an experiment run, read from its folder name.
+def _acronym(strategy: str) -> str:
+    """Capital letter of each word of a balancing strategy: drop_excludes_random gives DER, none gives N."""
+    return ''.join(word[0] for word in strategy.split('_') if word).upper()
 
-    ``2026-12-08_10-12-05_drop_excludes_random_1000docs`` gives ``('DER', '1000', '2026-12-08_10-12-05')``:
-    the capital letters of each word of the strategy, the number of train documents, and the timestamp.
-    ``('', '', '')`` if the name is not an experiment run folder.
+
+def experiment_settings(run_folder: str) -> tuple[str, float | None, str]:
     """
-    match = EXPERIMENT_RUN.match(experiment_run_folder)
-    if not match:
-        return '', '', ''
-    key = ''.join(word[0] for word in match.group('strategy').split('_') if word).upper()
-    return key, match.group('docs'), match.group('timestamp')
+    Balancing acronym, include ratio and metric module of an experiment run, from its optimisation_config.yaml.
+
+    The ratio is None for balancing none. Without include_ratio in the config it is DEFAULT_INCLUDE_RATIO.
+    The metric is the module named in ``metric`` (e.g. ic1.deet.projects.inout_automated.metric_v3.metric:screening_metric),
+    shown relative to the inout_automated project: metric_v3.metric.
+    Raises ValueError if the run folder has no optimisation_config.yaml.
+    """
+    config_path = EXPERIMENTS_DIR / run_folder / 'optimisation_config.yaml'
+    if not config_path.is_file():
+        msg = f'No optimisation_config.yaml in experiment run {run_folder!r} (looked in {EXPERIMENTS_DIR}).'
+        raise ValueError(msg)
+    config = yaml.safe_load(config_path.read_text(encoding='utf-8'))
+    strategy = config.get('balancing_strategy') or 'none'
+    metric = str(config['metric']).split(':')[0].removeprefix(PACKAGE_PREFIX)
+    if strategy == 'none':
+        return _acronym(strategy), None, metric
+    ratio = config.get('include_ratio')
+    return _acronym(strategy), DEFAULT_INCLUDE_RATIO if ratio is None else float(ratio), metric
 
 
 def all_run_folders() -> list[Path]:
@@ -132,14 +160,30 @@ def read_result(folder: Path) -> Result | None:
         figures = {row['figure']: row['value'] for row in csv.DictReader(f)}
     match = RUN_FOLDER.match(folder.name)
     timestamp, label = (match.group(1), match.group(2)) if match else ('', folder.name)
-    # The prompt source names the experiment run first (e.g. "<run folder> candidate 8"); a seed yaml names no run.
-    balancing, train_docs, run_timestamp = experiment_run(figures.get('prompt source', '').split(' ')[0])
+    # The prompt source names the experiment run and candidate (e.g. "<run folder> candidate 8"); a seed yaml names neither.
+    source = PROMPT_SOURCE.match(figures.get('prompt source', ''))
+    if source:
+        balancing, ratio, metric = experiment_settings(source.group('run'))
+        stamp = EXPERIMENT_TIMESTAMP.match(source.group('run'))
+        candidate, run_timestamp = source.group('candidate'), stamp.group(0) if stamp else ''
+    else:
+        balancing, ratio, metric, candidate, run_timestamp = '', None, '', '', ''
+    train = TRAIN_EXAMPLES.search(source.group('run')) if source else None
+    if source and not train:
+        msg = f'No train example count (e.g. _1000docs) in experiment run folder name {source.group("run")!r}.'
+        raise ValueError(msg)
+    train_examples = train.group(1) if train else ''
+    prompt_name = '' if source else Path(figures.get('prompt source', '')).stem
     return Result(
         folder=folder.name,
         timestamp=timestamp,
         label=label,
         balancing=balancing,
-        train_docs=train_docs,
+        ratio=ratio,
+        candidate=candidate,
+        train_examples=train_examples,
+        metric=metric,
+        prompt_name=prompt_name,
         run_timestamp=run_timestamp,
         stage=figures.get('evaluation stage', ''),
         documents=figures.get('documents', ''),
@@ -151,10 +195,14 @@ def read_result(folder: Path) -> Result | None:
 
 
 def load_results(folders: Sequence[Path]) -> list[Result]:
-    """Read every folder that has a summary. Folders without one are reported and skipped."""
+    """Read every folder that has a summary. Folders without one, or whose experiment run is missing, are reported and skipped."""
     results: list[Result] = []
     for folder in folders:
-        result = read_result(folder)
+        try:
+            result = read_result(folder)
+        except ValueError as e:
+            warnings.warn(f'Skipped {folder.name}: {e}', stacklevel=2)
+            continue
         if result is None:
             warnings.warn(f'Skipped {folder.name}: no *_summary.csv (the run did not finish?).', stacklevel=2)
             continue
@@ -171,26 +219,17 @@ def _iso_f_curve(f: float, beta: float, recall: np.ndarray) -> np.ndarray:
     return np.where((den > 0) & (precision > 0) & (precision <= 1), precision, np.nan)
 
 
-def _axis_limits(values: Sequence[float]) -> tuple[float, float]:
-    """Zoom to the plotted range with a margin, keeping at least 0.2 of span so one point is not a dot in a corner."""
-    lo = max(0.0, min(values) - 0.05)
-    hi = min(1.02, max(values) + 0.03)
-    if hi - lo < 0.2:  # noqa: PLR2004
-        centre = (lo + hi) / 2
-        lo, hi = max(0.0, centre - 0.1), min(1.02, centre + 0.1)
-    return lo, hi
-
-
 def _legend_parts(r: Result) -> tuple[str, str]:
     """
-    Name and timestamp of an evaluation in the legend.
+    Name and timestamp of an evaluation in the legend. The timestamp is '' for a seed prompt, which gets no second line.
 
-    A candidate: <balancing key><train docs>_<candidate>, then the extraction experiment timestamp.
-    A seed prompt: its label, then the evaluation timestamp.
+    A candidate: balancing acronym, r (not for none), train examples and candidate; then the metric and the experiment timestamp.
+    A seed prompt: the name of its prompt yaml without the seed_prompt_ prefix (e.g. human).
     """
-    if r.balancing:
-        return f'{r.balancing}{r.train_docs}_{r.label.removesuffix("_" + r.run_timestamp)}', r.run_timestamp
-    return r.label, r.timestamp
+    if not r.balancing:
+        return r.prompt_name.removeprefix('seed_prompt_') or r.label, ''
+    ratio = '' if r.ratio is None else f', r={r.ratio:g}'
+    return f'{r.balancing}{ratio}, {r.train_examples} train examples, cand {r.candidate}', f'{r.metric}, {r.run_timestamp}'
 
 
 def _natural_key(text: str) -> list[int | str]:
@@ -198,16 +237,44 @@ def _natural_key(text: str) -> list[int | str]:
     return [int(part) if part.isdigit() else part.lower() for part in re.split(r'(\d+)', text)]
 
 
-def style_for(r: Result, order: Sequence[str]) -> tuple[str, str]:
-    """
-    Colour and marker of one evaluation. The colour is its position in ``order``; the marker is its balancing strategy's.
+def legend_label(r: Result) -> str:
+    """The legend text of an evaluation: name, then timestamp on a second line for a candidate (two lines keep the legend narrow)."""
+    name, stamp = _legend_parts(r)
+    return f'{name}\n{stamp}' if stamp else name
 
-    The colours follow the categorical palette in its fixed order and repeat after eight. The marker
-    is a diamond for a seed prompt and a fixed symbol per balancing strategy (STRATEGY_MARKERS).
+
+def colours_by_folder(results: Sequence[Result]) -> dict[str, str]:
     """
-    colour = SERIES_COLOURS[order.index(r.folder) % len(SERIES_COLOURS)]
-    marker = STRATEGY_MARKERS.get(r.balancing, UNKNOWN_STRATEGY_MARKER)
-    return colour, marker
+    Colour of each evaluation. Within its category (balancing strategy, or seed prompt) the evaluations take the
+    palette in turn, in folder name order, and the palette repeats after eight.
+    """
+    counts: Counter[str] = Counter()
+    colours: dict[str, str] = {}
+    for r in sorted(results, key=lambda r: _natural_key(r.folder)):
+        colours[r.folder] = SERIES_COLOURS[counts[r.balancing] % len(SERIES_COLOURS)]
+        counts[r.balancing] += 1
+    return colours
+
+
+def marker_for(r: Result) -> str:
+    """One marker per balancing strategy (STRATEGY_MARKERS); a hollow square for a seed prompt."""
+    if not r.balancing:
+        return SEED_MARKER
+    return STRATEGY_MARKERS.get(r.balancing, UNKNOWN_STRATEGY_MARKER)
+
+
+def pareto_front(results: Sequence[Result]) -> list[Result]:
+    """
+    Evaluations not dominated in precision and recall (both to be high), sorted by recall.
+
+    An evaluation is dominated if another has at least its recall and precision, and is better in one of them.
+    """
+    front: list[Result] = []
+    # Highest recall first; among equal recall the highest precision first. Keep each one that beats the best precision so far.
+    for r in sorted(results, key=lambda r: (-r.recall, -r.precision)):
+        if not front or r.precision > front[-1].precision:
+            front.append(r)
+    return sorted(front, key=lambda r: r.recall)
 
 
 def plot_performance_overview(results: Sequence[Result]) -> Figure:
@@ -217,15 +284,13 @@ def plot_performance_overview(results: Sequence[Result]) -> Figure:
         msg = 'No evaluation has both a precision and a recall to plot (no INCLUDE decisions in some run?).'
         raise ValueError(msg)
     # Legend order: alphanumerical by name. Scatter adds the entries in this order.
-    plotted = sorted(plotted, key=lambda r: _natural_key('_'.join(_legend_parts(r))))
-
-    # Colour order: all run folders first, so a filtered plot keeps each run's colour.
-    order = [p.name for p in all_run_folders()]
-    order += [r.folder for r in plotted if r.folder not in order]
+    # Legend order: seed prompts first, then the candidates; each group alphabetical by name.
+    plotted = sorted(plotted, key=lambda r: (bool(r.balancing), _natural_key('_'.join(_legend_parts(r)))))
+    colours = colours_by_folder(plotted)
 
     fig, ax = plt.subplots(figsize=(9.5, 6.5), facecolor=SURFACE)
     ax.set_facecolor(SURFACE)
-    lo, hi = _axis_limits([r.precision for r in plotted] + [r.recall for r in plotted])
+    lo, hi = AXIS_LIMITS
 
     grid = np.linspace(1e-3, 1, 1000)
     for beta, ls, name in ((1, '--', 'F1'), (2, ':', 'F2')):
@@ -247,26 +312,42 @@ def plot_performance_overview(results: Sequence[Result]) -> Figure:
                 )
 
     for r in plotted:
-        colour, marker = style_for(r, order)
-        name, stamp = _legend_parts(r)
+        colour = colours[r.folder]
+        seed = not r.balancing
         ax.scatter(
             [r.recall],
             [r.precision],
             s=90,
-            marker=marker,
-            color=colour,
-            edgecolors=SURFACE,  # 2px surface ring keeps overlapping markers apart
-            linewidths=1.2,
+            marker=marker_for(r),
+            facecolors='none' if seed else colour,  # seed prompt: border only
+            edgecolors=colour if seed else SURFACE,  # filled markers get a 2px surface ring that keeps overlaps apart
+            linewidths=1.6 if seed else 1.2,
             zorder=3,
-            label=f'{name}\n{stamp}',  # two lines keep the legend narrow
+            label=legend_label(r),
         )
 
-    stages = ', '.join(sorted({r.stage for r in plotted if r.stage})) or 'unknown stage'
+    # One Pareto front per group: the seed prompts and the optimisation candidates. Drawn as a line through the front points.
+    groups = [
+        ('Pareto front: candidates', [r for r in plotted if r.balancing], {'color': INK, 'ls': '-', 'lw': 1.4}),
+        ('Pareto front: fixed prompts', [r for r in plotted if not r.balancing], {'color': INK_SECONDARY, 'ls': '-.', 'lw': 1.4}),
+    ]
+    for label, group, style in groups:
+        front = pareto_front(group)
+        if len(front) >= 2:  # noqa: PLR2004
+            ax.plot([r.recall for r in front], [r.precision for r in front], zorder=2.5, label=label, **style)
+
+    # Title: every summary must agree on the stage and the number of examples, or the plot would mix sets.
+    stages = {r.stage for r in results}
+    documents = {r.documents for r in results}
+    if len(stages) != 1 or len(documents) != 1:
+        msg = f'Summaries do not match: stages {sorted(stages)}, documents {sorted(documents)}. Plot only evaluations of one set.'
+        raise ValueError(msg)
+    stage, n_examples = stages.pop() or 'unknown', documents.pop()
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.set_xlabel('recall', color=INK_SECONDARY)
     ax.set_ylabel('precision', color=INK_SECONDARY)
-    ax.set_title(f'precision vs recall per prompt evaluation ({stages})', color=INK, loc='left')
+    ax.set_title(f'precision vs recall per prompt evaluation ({stage} set with {n_examples} examples)', color=INK, loc='left')
     ax.grid(True, color=GRID, lw=0.8, zorder=0)
     ax.tick_params(colors=INK_SECONDARY)
     for side in ('top', 'right'):
@@ -290,9 +371,9 @@ def write_table(results: Sequence[Result], path: Path) -> None:
     """The plotted values as csv: the table view of the figure."""
     with path.open('w', encoding='utf-8', newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['folder', 'label', 'stage', 'documents', 'precision', 'recall', 'F1', 'F2'])
+        writer.writerow(['folder', 'legend label', 'stage', 'documents', 'precision', 'recall', 'F1', 'F2'])
         for r in results:
-            writer.writerow([r.folder, r.label, r.stage, r.documents, f'{r.precision:.4f}', f'{r.recall:.4f}', f'{r.f1:.4f}', f'{r.f2:.4f}'])
+            writer.writerow([r.folder, legend_label(r), r.stage, r.documents, f'{r.precision:.4f}', f'{r.recall:.4f}', f'{r.f1:.4f}', f'{r.f2:.4f}'])
 
 
 def output_stem(new: bool, name: str | None) -> str:

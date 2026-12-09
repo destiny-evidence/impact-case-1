@@ -1,10 +1,14 @@
 """Load the artefacts of one GEPA run into plain Python structures."""
 
 import csv
+import hashlib
+import importlib
 import json
 import pickle
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 import yaml
@@ -142,47 +146,65 @@ def gold_decisions(run: GepaRun) -> list[bool]:
     return [labels[doc] for doc in splits['val_ids']]
 
 
-# Scores written by metric_decision.screening_metric (v02): correct 1.0, false positive FP_CREDIT, false negative 0.0.
-DECISION_FP_SCORE = 0.2
+def _snapshot_module(run_dir: Path, module_name: str) -> ModuleType:
+    """Import ``module_name`` from the run's own ``metric/`` snapshot, as a submodule of a package named after the snapshot folder."""
+    snapshot = run_dir / 'metric'
+    if not (snapshot / f'{module_name}.py').exists():
+        msg = f'Metric module {module_name}.py not found in the snapshot {snapshot}.'
+        raise ValueError(msg)
+    package = '_snapshot_' + hashlib.sha1(str(snapshot.resolve()).encode()).hexdigest()[:10]  # noqa: S324
+    if package not in sys.modules:
+        module = ModuleType(package)
+        module.__path__ = [str(snapshot)]  # the snapshot's __init__ is not run; only the submodule is needed
+        sys.modules[package] = module
+    return importlib.import_module(f'{package}.{module_name}')
+
+
+def decision_scores(run_dir: Path) -> tuple[float, float]:
+    """
+    (FP score, FN score) of the metric a run was optimised with.
+
+    The metric module named in the run's ``optimisation_config.yaml`` is loaded from the run's ``metric/``
+    snapshot, and its ``decision_score(decision, gold)`` is called for a false positive and a false negative.
+    Only decision-only metrics (v02, v03) have that function; others cannot be decoded.
+    """
+    config = yaml.safe_load((run_dir / 'optimisation_config.yaml').read_text(encoding='utf-8'))
+    module_name = str(config['metric']).split(':')[0].rsplit('.', 1)[-1]
+    decision_score = getattr(_snapshot_module(run_dir, module_name), 'decision_score', None)
+    if decision_score is None:
+        msg = f'Metric {module_name} in {run_dir} has no decision_score(); the decision cannot be recovered from its scores.'
+        raise ValueError(msg)
+    return float(decision_score(True, False)), float(decision_score(False, True))  # noqa: FBT003
 
 
 def candidate_confusion(run: GepaRun) -> list[dict[str, int]]:
     """
     Confusion counts per candidate on the valset, decoded from the decision-only metric scores.
 
-    A score of 1 is a correct decision, 0.2 a false positive, 0 a false negative. A 0 on an exclude
-    document cannot be a decision, so it is counted as ``unparsed``. Keys: tp, fp, fn, tn, unparsed.
+    The gold label and the metric's score table (see ``DECISION_SCORES``) identify the decision: on an
+    exclude document 1.0 is a TN and the FP score an FP; on an include document 1.0 is a TP and the FN
+    score an FN. A 0 that the metric does not use for a wrong decision is an unparseable output
+    (``unparsed``); where the metric uses 0 for FP (v03) or FN (v02), it is counted as that error.
+    Keys: tp, fp, fn, tn, unparsed.
     """
     gold = gold_decisions(run)
     ids = run.val_ids
+    fp_score, fn_score = decision_scores(run.run_dir)
     out = []
     for c in range(run.n_candidates):
         counts = {'tp': 0, 'fp': 0, 'fn': 0, 'tn': 0, 'unparsed': 0}
         for i, is_include in enumerate(gold):
             score = run.val_subscores[c][ids[i]]
+            wrong_score = fn_score if is_include else fp_score
             if score >= 0.999:  # noqa: PLR2004
-                predicted = is_include
-            elif abs(score - DECISION_FP_SCORE) < 1e-3:  # noqa: PLR2004
-                if is_include:
-                    msg = f'Candidate {c}, valset {ids[i]}: FP score on an include document.'
-                    raise ValueError(msg)
-                predicted = True
+                counts['tp' if is_include else 'tn'] += 1
+            elif abs(score - wrong_score) < 1e-3:  # noqa: PLR2004
+                counts['fn' if is_include else 'fp'] += 1
             elif score < 1e-3:  # noqa: PLR2004
-                if not is_include:
-                    counts['unparsed'] += 1
-                    continue
-                predicted = False
+                counts['unparsed'] += 1
             else:
                 msg = f'Candidate {c}, valset {ids[i]}: unexpected score {score}.'
                 raise ValueError(msg)
-            if predicted and is_include:
-                counts['tp'] += 1
-            elif predicted:
-                counts['fp'] += 1
-            elif is_include:
-                counts['fn'] += 1
-            else:
-                counts['tn'] += 1
         out.append(counts)
     return out
 

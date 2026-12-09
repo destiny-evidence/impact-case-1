@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "\"**Classifying topics**\\n\\nI need to classify the information, focusing on whether it pertains to climate or weather, or if it's related to fossil fuel climate forcing topics. It looks like the current record is about infectious diseases and PPE, which doesn't connect to climate or weather. Even though health is significant, it doesn't fall under the specific categories I'm looking to address. So, I'll note that the output should be a boolean false for this classification.\""
+}

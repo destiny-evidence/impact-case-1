@@ -1,0 +1,12 @@
+folder,legend label,stage,documents,precision,recall,F1,F2
+prompt_eval_20261209_131519_cand12_2026-12-09_10-25-37,"N, 350 train examples, cand 12
+2026-12-09_10-25-37",development,1000,0.7128,0.5537,0.6233,0.5796
+prompt_eval_20261209_131449_cand11_2026-12-09_10-27-13,"N, 350 train examples, cand 11
+2026-12-09_10-27-13",development,1000,0.6940,0.7623,0.7266,0.7476
+prompt_eval_20261208_181051_seed_prompt_human_optimised-balance,human_optimised-balance,development,1000,0.6694,0.6480,0.6585,0.6522
+prompt_eval_20261208_130728_cand13_2026-12-08_09-18-43,"DER, r=0.5, 1000 train examples, cand 13
+2026-12-08_09-18-43",development,1000,0.5288,0.9483,0.6790,0.8185
+prompt_eval_20261209_164241_cand8_2026-12-09_10-25-37,"N, 350 train examples, cand 8
+2026-12-09_10-25-37",development,1000,0.6797,0.6960,0.6877,0.6927
+prompt_eval_20261209_165812_seed_prompt_human_optimised-precison,human_optimised-precison,development,1000,0.7174,0.2640,0.3860,0.3022
+prompt_eval_20261209_165833_seed_prompt_human_optimised-recall,human_optimised-recall,development,1000,0.5392,0.8800,0.6687,0.7812

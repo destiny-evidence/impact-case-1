@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "\"**Classifying topics**\\n\\nI\u2019m trying to classify the information here. It mentions nature protection, resource conservation, and sustainability, but there's no explicit reference to climate or fossil fuels. The term sustainable development is quite broad. There are mentions of health and social issues, but not specifically health-related here. Since I need a combination of climate topics and health-related matters, it seems I\u2019ll likely need to exclude this\u2014so it looks like I should set a boolean value to false.\""
+}

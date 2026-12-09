@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "\"**Classifying parameters**\\n\\nI\u2019m trying to classify whether we need climate/weather data or information about fossil fuel climate forcing. The context mentions a temperature of 30\u00b0C, but that's more of a process parameter rather than a climate topic. While there might be health-related aspects like antibacterial factors, they don\u2019t fit the criterion since the climate topic is absent here. So, I think I\u2019ll exclude this from my considerations for now.\""
+}

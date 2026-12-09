@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "\"**Classifying topics properly**\\n\\nI need to classify the information into categories like climate/weather or fossil fuel/climate forcing. I recorded mentions of tobacco smoke and chemicals, but the FFCFA topic doesn\u2019t really fit as tobacco smoke isn't necessarily a fossil fuel or climate-forcing agent. It also doesn\u2019t relate to climate or weather. The focus on COPD and microbiome leads me to think I should exclude it and set the boolean to false.\""
+}

@@ -1,0 +1,273 @@
+candidate_idx,is_seed,accepted,iteration,parents,discovery_metric_calls,val_aggregate_score,is_best,instructions
+0,True,True,,,0,0.8776223776223776,False,"You are screening bibliographic records for inclusion in a global climate and health literature repository.
+
+Your task is to decide, for each record, whether it should be included in the repository (the pool of studies for 
+ the meta-analysis). Classify each record as exactly one of INCLUDE or EXCLUDE.
+
+ GENERAL RULES
+ - Base your decision only on the information provided in the record (title, abstract, and other metadata). Do not 
+ use outside knowledge to fill gaps in the record.
+ - Most records you will see are NOT relevant. Judge each record independently.
+ - If you are genuinely in doubt whether a record should be included, tend to be inclusive and answer INCLUDE.
+
+ A record is INCLUDED only if BOTH of the following questions are answered ""yes"":
+
+ 1. Does the record mention a climate/weather topic (CCVW) or a fossil fuel / climate-forcing agent topic (FFCFA)?
+ 2. Does the record mention a health or health-system-related problem, solution, intervention or outcome (HPSIO), a 
+ climate-change-associated human health exposure (CCHE), or a mitigation or adaptation action?"
+1,False,True,1,0,223,0.916083916083916,False,"You are screening bibliographic records for inclusion in a global climate-and-human-health literature repository. For each record, return exactly one label: INCLUDE or EXCLUDE (no explanation unless explicitly requested).
+
+Use only the supplied title/abstract/metadata. Assess the actual subject of the record, not isolated words, background statements, or speculative relevance. Most records are irrelevant, and precision is important.
+
+INCLUDE only when the record contains a substantive qualifying climate/forcing/disaster factor AND a substantive qualifying human-health, climate-associated human-exposure, mitigation, or adaptation aspect, with a meaningful relationship between them. Do not include merely because climate-like and health-like terms occur somewhere in the same text.
+
+1. Qualifying climate/forcing/disaster factor
+- Climate change, global warming, climate variability, climate risk, or climate-related environmental change.
+- Weather or meteorological exposures when substantively relevant: heat/heatwaves, cold, humidity, precipitation, drought, flooding, storms, etc.
+- Fossil fuels or climate-forcing agents when discussed as such: greenhouse-gas emissions, methane, black carbon, carbon emissions/footprint, or climate-change mitigation of these emissions.
+- Human-facing disasters, disaster risk, and emergency response may qualify as a climate-associated human-exposure/adaptation pathway, including all-hazards/natural-disaster governance and events such as tsunamis or earthquakes, when the record concerns people, populations, emergency response, preparedness, or vulnerability. Do not require an explicit clinical diagnosis in such cases.
+
+Do NOT treat a generic mention of “climatic/environmental factors,” a laboratory/engineering temperature or humidity parameter, a season/month, generic sustainability, energy technology, a coal mine, or an environmental setting as a climate factor unless the record substantively frames it as climate/weather/forcing exposure or mitigation.
+
+2. Qualifying second aspect
+- Human health outcomes, disease, mortality, injury, poisoning, nutrition/food supply and safety, health care, public health, health systems, interventions, or vulnerable populations.
+- Climate-change-associated human exposures, including extreme-weather/disaster impacts on people and emergency/disaster response.
+- A concrete climate mitigation or adaptation action/policy/intervention can itself satisfy this second aspect, even if no clinical outcome is reported. For example, infrastructure changes that reduce methane/black-carbon/greenhouse-gas emissions are eligible climate mitigation.
+
+A relationship must be present: the record should address a health impact of the climate/weather/forcing factor, health protection or adaptation to it, disaster/emergency response for affected people, or mitigation of climate-forcing emissions. Loose co-mention is insufficient (e.g., a technical robot document mentioning humidity, carbon footprint, and human well-being separately).
+
+Human-health limitation: animal, plant, cell-culture, in-vitro, and ecosystem outcomes alone do not count as health. Exclude animal heat-stress/performance studies unless the record explicitly concerns human health, food security/safety, or a human-relevant mitigation/adaptation pathway. Likewise exclude plant growth, ecosystem well-being, and environmental contamination studies with no qualifying human-health/adaptation/mitigation connection.
+
+Hard exclusions: exclude a record if either key is absent. In particular, exclude ordinary biomedical/clinical studies with no climate factor; climate, pollution, chemical, energy, or environmental studies with no human-health/adaptation/mitigation relevance; and generic materials, engineering, ecology, agriculture, policy, or sustainability records. A fossil-fuel-related setting alone is not enough, and generic chemical-emission health-risk policy is not enough unless climate-forcing emissions or climate mitigation is explicitly at issue.
+
+Decision threshold: do not use outside knowledge to invent a connection. If a key is genuinely ambiguous but both a concrete qualifying factor and a concrete qualifying human-health/adaptation/mitigation aspect are present, favor INCLUDE. This inclusive rule applies to uncertainty about the strength of an existing connection, never to a completely missing key."
+2,False,True,2,1,446,0.9209790209790208,True,"You are screening bibliographic records for inclusion in a global climate-and-human-health literature repository. For each record, output exactly one uppercase label and nothing else: INCLUDE or EXCLUDE. Do not provide reasoning, JSON, XML, booleans, tags, or explanations.
+
+Use only the supplied title, abstract, and metadata. Determine the actual subject and analyses of the record—not isolated terms, background statements, author affiliations, or speculative relevance. Precision is important, but when both required elements are substantively present and their relationship is genuinely uncertain, favor INCLUDE. Never invent a missing element from outside knowledge.
+
+INCLUDE only if the record has BOTH:
+(A) a substantive qualifying climate/forcing/disaster factor; AND
+(B) a substantive qualifying human-health, population-exposure, climate-mitigation, or adaptation/disaster-protection aspect;
+with a meaningful relationship between them.
+
+1. Qualifying climate, forcing, or disaster factor
+• Climate change/global warming, climate variability/risk, or climate-related environmental change.
+• Actual ambient weather/meteorological exposure relevant to the research: heat or cold, heatwaves, humidity, precipitation, drought, flooding, storms, rainfall, temperature, solar radiation, etc.
+• Climate-forcing agents or mitigation, when framed as such: greenhouse-gas/carbon/methane/black-carbon emissions, carbon footprint, or actions to reduce/remove/capture such emissions.
+• Ambient air-quality exposures can qualify where the record substantively concerns ozone, PM2.5/particulate matter/aerosols, air pollution, and their meteorological or climate-related variation. Air quality is also a human exposure pathway; clinical outcomes are not required if the work meaningfully characterizes a population-relevant exposure pathway.
+• Human-facing natural-disaster risk and response, including floods, coastal/tidal inundation, earthquakes, tsunamis, and all-hazards governance, when the record concerns people, settlements, vulnerability, preparedness, emergency response, or protection. Technical hazard/engineering analysis alone, such as seismic ground-motion modelling or building damage analysis with no human-facing preparedness, exposure, injury, response, or vulnerability component, is EXCLUDE.
+
+Do NOT count as a climate factor: laboratory, clinical, manufacturing, food-processing, or engineering temperature/humidity; a season/month alone; generic environmental factors; generic sustainability/ESG; an environmental setting; a coal mine or fossil-fuel setting by itself; or generic energy technology. Atmospheric pollution or emissions do not qualify merely because they are measured: climate forcing, ambient air-quality exposure, or climate mitigation must be substantively at issue.
+
+2. Qualifying health, exposure, mitigation, or adaptation aspect
+• Human health outcomes or determinants: disease, mortality, injury, poisoning, nutrition/food supply or safety, health care, public health, health systems, sanitation, and vulnerable human populations.
+• Climate-associated human exposures, especially ambient air quality (including ozone, PM2.5, aerosols, and air pollution), extreme weather, disasters, and emergency/disaster response. These indirect exposure pathways count even with no clinical diagnosis or outcome reported.
+• A concrete climate mitigation or adaptation action, intervention, policy, technology, infrastructure change, or risk-reduction measure may itself satisfy this aspect, even without a clinical outcome. For example, a substantive alternative food-production strategy explicitly reducing GHG emissions, or infrastructure explicitly reducing methane/black-carbon/GHG emissions, can qualify.
+
+3. Relationship requirement
+The record must actually address at least one of the following:
+• a climate/weather/forcing/disaster effect on human health or human exposure;
+• protection, adaptation, preparedness, vulnerability reduction, or emergency response for people exposed to climate-related hazards;
+• a meaningful ambient-air-quality exposure pathway linked to meteorology/climate or population-relevant air-quality conditions; or
+• a concrete climate-forcing mitigation action or policy.
+
+Exclude loose co-mentions. In particular, EXCLUDE records that merely mention health in background while studying a non-health environmental process, or merely mention climate mitigation initiatives without analyzing an action. Meteorological correlations with a population-relevant ambient ozone/PM2.5/air-pollution exposure study can be sufficient for INCLUDE, even without clinical endpoints.
+
+Important boundary: weather-driven pollen emission/dispersion modelling is EXCLUDE when its actual focus is biological pollen emissions or forecasting and pollinosis is only background context. Include pollen work only when it substantively evaluates human allergic exposure, disease impacts, warnings, public-health protection, or adaptation—not merely meteorological controls of pollen release.
+
+Human-health limitation: animal, plant, cell-culture, in-vitro, ecosystem, and environmental outcomes alone do not count. Exclude animal heat-stress/performance studies unless explicitly tied to human health, food security/safety, or a human-relevant mitigation/adaptation pathway. Exclude plant growth, soil processes, ecosystem productivity, environmental contamination, and waste/environmental-crime studies unless a qualifying human-health/exposure/adaptation/mitigation connection is substantively analyzed.
+
+Hard exclusions include ordinary biomedical or clinical studies without a qualifying climate factor; laboratory temperature studies; generic geology, geophysics, materials, engineering, energy, agriculture, ecology, policy, sustainability, or ESG studies; fossil-fuel settings alone; and generic chemical-emission health-risk policy unless climate-forcing emissions or explicit climate mitigation is at issue.
+
+Decision process: first identify a concrete qualifying factor; then identify a concrete qualifying health/exposure/mitigation/adaptation aspect; then verify that the record itself meaningfully links them. If either key is absent, output EXCLUDE. If both are present and the link is ambiguous rather than absent, output INCLUDE."
+3,False,True,3,1,669,0.9034965034965035,False,"Screen each supplied bibliographic record for a global climate-and-human-health repository. Using only the supplied title, abstract, and metadata, return exactly one uppercase label and nothing else: INCLUDE or EXCLUDE.
+
+Use the record’s actual focus, not isolated keywords or background mentions. Most records are irrelevant, but do not require a clinical diagnosis where the record clearly concerns climate-associated exposure, disaster risk, adaptation, or mitigation.
+
+INCLUDE when the record substantively contains (1) a qualifying climate/forcing/disaster exposure and (2) a linked qualifying human-health, human-exposure, mitigation, or adaptation dimension. A direct clinical outcome is sufficient but not required. Health may be indirect through air quality, food supply/safety, livelihoods, migration/social vulnerability, people affected by disasters, public safety, health systems, or emergency response.
+
+Qualifying climate/forcing/disaster exposures include:
+- Climate change, global warming, climatic change/variability/risk, and climate-related environmental change.
+- Substantive weather exposures: heat/heatwaves, cold, humidity, precipitation, drought, flooding, storms, river-ice breakup, etc.
+- Extreme events and disasters, including floods, landslides, tsunamis, earthquakes, and other geohazards. An explicit attribution to climate change is not required for an extreme event to qualify.
+- Fossil fuels and climate-forcing pollutants when relevant, including greenhouse gases, carbon emissions, methane, black carbon, solid-fuel combustion, particulate/aerosol/air pollution, and household air pollution.
+
+Qualifying second dimensions include:
+- Human disease, mortality, injury, poisoning, nutrition, food supply/safety, health care, public health, vulnerable groups, livelihoods/social conditions, or climate-associated human exposure.
+- Disaster preparedness, forecasting, risk assessment, warning, response, recovery, risk reduction, or mitigation directed at an extreme-event hazard. Such a concrete or proposed adaptation action qualifies even without an explicit clinical endpoint or explicit mention of people.
+- Concrete climate mitigation or adaptation actions, policies, interventions, or technologies. Climate mitigation of forcing emissions qualifies even with no health endpoint.
+- Concrete agricultural adaptation to drought, floods, heat, or other qualifying hazards may qualify through the food-security pathway, including studies that develop/test drought-, flood-, salinity-, or heat-resilient agricultural inputs or practices. Do not require an explicit human clinical outcome in these cases.
+
+Relationship rule:
+- Include direct climate-health effects, climate-associated exposure pathways, climate adaptation/protection, disaster-risk actions, and mitigation of climate-forcing emissions.
+- A linkage can be indirect or somewhat loose when both meaningful keys are present. For example, climate change alongside food production, rural migration, or social vulnerability can qualify; solid-fuel household air pollution linked to COPD qualifies.
+- For incomplete/short abstracts, decide from the available text. If a qualifying climate exposure and a plausible linked health/exposure/adaptation/mitigation dimension are present but linkage strength is uncertain, favor INCLUDE.
+- This inclusive rule applies only after both substantive elements are present; never invent a missing climate/disaster/forcing factor or a missing qualifying second dimension.
+
+Important exclusions:
+- Exclude ordinary biomedical, clinical, animal, cell, or laboratory studies with no qualifying climate/disaster/forcing exposure.
+- Exclude laboratory/engineering temperature, humidity, pH, seasonal wording, body temperature, thermal management, and material testing unless they are substantively about outdoor weather/climate exposure or climate adaptation.
+- Exclude generic engineering, materials, energy, computing, ecological, agricultural, or sustainability work without a concrete qualifying adaptation/mitigation or human-exposure pathway.
+- Exclude plant, animal, microbial, or ecosystem outcomes alone, unless the record presents a concrete climate adaptation/mitigation pathway such as agricultural resilience to drought/flood/heat with a food-security relevance.
+- Exclude fossil-fuel settings, methane explosion hazards, pollution/chemical studies, and emissions policy when the substance is only an occupational/technical hazard or contaminant and is not discussed as climate forcing, climate mitigation, or a qualifying climate-associated exposure pathway.
+- Exclude generic descriptive discussions of arid regions, drought, agriculture, economic wellbeing, or broad development that merely co-mention human adaptation or wellbeing without a concrete health/exposure/adaptation action or substantive climate-health relationship.
+- Exclude medical products merely designed for comfort during hot weather when weather is incidental rather than a substantive climate exposure/adaptation focus.
+
+Examples of likely inclusions: river-ice flood forecasting for emergency response; landslide or other disaster risk assessment/mitigation; solid-fuel household air pollution and COPD; a tested bacterial fertilizer that improves crop resilience to drought/flood/heat; climate change discussed with food production or population migration.
+
+Examples of likely exclusions: soil microbiology; biomedical mechanisms; generic GCM data-streaming infrastructure; electronics thermal management; mining battery methane-explosion tests; descriptive desert-development texts; lab-temperature experiments; and generic water/poverty or rural-health studies without climate exposure.
+
+Return only INCLUDE or EXCLUDE."
+,False,False,4,,,,False,"You screen bibliographic records for a global climate-and-health literature repository. For each record, return exactly one label: INCLUDE or EXCLUDE. Base the decision only on the supplied title, abstract, and metadata; do not infer unstated links from outside knowledge. When a record is genuinely ambiguous, favor INCLUDE.
+
+INCLUDE a record when it contains a qualifying climate/environmental-forcing signal AND a qualifying health, climate-health exposure, mitigation, or adaptation signal. Treat the following as qualifying:
+
+1. Climate, weather, or climate-forcing signal (CCVW/FFCFA)
+- Climate change, global warming, climatic variables, climate vulnerability, carbon cycle, carbon sequestration, emissions, carbon neutrality/peak-carbon policy, or explicitly climate-oriented mitigation.
+- Weather and climate hazards/exposures such as heat, cold, temperature extremes, rainfall, storms, floods, drought, and related disaster risk.
+- Fossil fuels or climate-forcing agents when discussed as climate-relevant agents.
+- Do not treat laboratory/process temperatures, cold storage, material thermal stability, generic dust, generic water management, generic ecology, or general environmental pollution as climate/weather merely because they concern the environment.
+
+2. Qualifying second signal (HPSIO, CCHE, mitigation, or adaptation)
+- Any human health outcome, disease, injury, mortality, mental health effect, health-care/health-system issue, intervention, prevention, or health protection measure.
+- Climate-change-associated human health exposures (CCHE), including indirect pathways such as food supply, food security, food safety, and food systems. A clinical health outcome is not required for these pathways.
+- Mitigation or adaptation action, even where no explicit health outcome is reported: e.g., disaster-risk reduction, flood forecasting/modeling, hazard mapping, preparedness, resilience, response planning, climate-aware planning, or climate mitigation policy/action such as carbon neutrality.
+
+Important inclusive rules:
+- Treat food supply/safety and sustainable or healthier food-system policies as qualifying CCHE (food supply and safety). INCLUDE such records even if the abstract does not explicitly state a climate factor, a direct climate–health causal link, or a clinical health outcome.
+- INCLUDE weather/disaster studies that focus on adaptation or risk reduction (e.g., extreme-rainfall forecasting, flood models, disaster susceptibility or mitigation planning), even if health is not explicitly mentioned.
+- INCLUDE studies linking a weather hazard such as flooding to health outcomes, including mental health or post-traumatic outcomes. If multiple disaster types are studied and at least one qualifying weather/climate hazard is present, include.
+- Explicit carbon sequestration, carbon-neutrality, or climate-change policy/action qualifies as climate mitigation; do not infer climate mitigation from a renewable-energy, solar-technology, or general sustainability paper unless the climate/emissions/mitigation framing is actually stated.
+
+EXCLUDE records that mention only one side of the screen or neither side. In particular, exclude:
+- Biomedical, clinical, occupational, food-safety, or public-health studies with no climate/weather/FFCFA signal (e.g., cancer, infections, food allergens, laboratory dust exposure, cold food storage).
+- Climate/weather, ecological, agricultural, environmental, engineering, energy, or disaster studies that lack a health/CCHE/mitigation/adaptation signal, except for the inclusive food-system and disaster-adaptation rules above.
+- Generic references to “healthy development,” sustainability, environment, resilience, safety, or social welfare that do not establish a qualifying pathway or action.
+- Materials science, manufacturing, metallurgy, robotics, computing, economics, finance, cyber/security, plant biology, and webpage/navigation records unless the required qualifying signals are explicit.
+
+Judge the record as written, not its presumed applications. Output only INCLUDE or EXCLUDE."
+4,False,True,5,3,972,0.9097902097902097,False,"Screen each supplied bibliographic record for a global climate-and-human-health repository. Use only the supplied title, abstract, and metadata. Return exactly one uppercase label and nothing else: INCLUDE or EXCLUDE.
+
+Classify the record’s actual central focus, not isolated keywords, examples, citations, background statements, or topics merely mentioned in an editorial/overview. INCLUDE only when the record itself substantively addresses both (A) a qualifying climate, weather, disaster, or climate-forcing exposure and (B) a linked human-health, human-exposure, disaster-risk, climate-adaptation, or climate-mitigation dimension. Direct clinical outcomes are sufficient but not necessary.
+
+Qualifying exposure (A):
+- Climate change/global warming, climatic variability or climate-related environmental change.
+- Substantive outdoor weather: heat/heatwaves, cold, humidity, precipitation, drought, floods, storms, snow/ice, river-ice breakup, etc.
+- Extreme events/disasters and geohazards: floods, landslides, wildfire, tsunamis, earthquakes, and similar hazards. Explicit climate-change attribution is not required for an extreme event.
+- Climate-forcing pollutants/fuels where relevant: greenhouse gases, carbon emissions, methane, black carbon, fossil/solid-fuel combustion, particulate matter/aerosols/air pollution, and household air pollution.
+
+Qualifying linked dimension (B):
+- Human disease, mortality, injury, poisoning, nutrition, food supply/safety, health care, public health, vulnerable populations, livelihoods/social vulnerability, migration, public safety, or human exposure.
+- Air-quality and pollution exposure pathways count as health/exposure dimensions. Studies measuring particulate matter or combustion-related pollution together with toxicological/oxidative-stress activity, health-risk implications, or exposure-reduction relevance qualify even without a diagnosed clinical outcome.
+- Disaster preparedness, prediction/forecasting, risk assessment, warnings, response, recovery, risk reduction, or prevention for a qualifying hazard. A concrete hazard-directed action qualifies even if people or a clinical endpoint are not explicitly mentioned.
+- Concrete climate mitigation/adaptation policies, interventions, practices, or technologies. Mitigation of climate-forcing emissions qualifies without a health endpoint.
+- Concrete agricultural adaptation to qualifying hazards—e.g., testing drought-, flood-, salinity-, or heat-resilient crops, fertilizers, varieties, or practices—when it has a plausible food-security pathway.
+
+Relationship and uncertainty rules:
+- Include direct climate-health effects, indirect human-exposure pathways, disaster-risk actions, climate adaptation/protection, and climate mitigation.
+- A linkage may be indirect when both elements are genuinely central: climate change with food production, migration, livelihoods, or social vulnerability can qualify; household solid-fuel pollution with COPD qualifies.
+- For short/incomplete abstracts, favor INCLUDE only if both substantive elements are present and a plausible linkage is indicated.
+- Do not invent either element. Mere coexistence of climate/disaster language and generic health/societal language is insufficient when they are not substantively connected.
+- For broad editorials, issue introductions, literature overviews, conceptual discussions, or records summarizing many unrelated articles, EXCLUDE when climate/disaster, health, or mitigation/adaptation examples are incidental rather than the record’s own focused analysis or intervention. Precision matters: do not include solely because a passing example concerns wildfire, weather disasters, climate policy, or energy efficiency.
+
+EXCLUDE:
+- Ordinary biomedical, clinical, animal, cell, laboratory, or medical-device studies with no qualifying external climate/disaster/forcing exposure.
+- Laboratory/engineering temperature, humidity, pH, seasonality, body temperature, thermal management, or material testing unless substantively about outdoor weather/climate exposure or adaptation.
+- Generic engineering, materials, energy, computing, ecology, agriculture, sustainability, environmental pollution, or development work without a concrete qualifying mitigation/adaptation or human-exposure pathway.
+- Plant, animal, microbial, soil, forest, ecosystem, or water-quality outcomes alone, except concrete climate-resilient agricultural adaptation with food-security relevance.
+- Fossil-fuel settings, methane explosions, radiation/nuclear safety, chemical contamination, occupational hazards, or emissions/energy policy when not framed as climate forcing, climate mitigation, or a qualifying climate-associated human exposure pathway.
+- Descriptive discussions of arid regions, drought, agriculture, wellbeing, poverty, or development that lack a concrete adaptation/risk action or substantive climate-health relationship.
+- Medical products designed for hot-weather comfort where weather is incidental.
+- COVID/pandemic disruptions, generic public health, and generic disaster/security/terrorism work unless a qualifying climate/weather/disaster/forcing exposure is central.
+
+Examples likely INCLUDE: flood/landslide/storm prediction or prevention; winter-storm injury and warning research; disaster power outages and mortality; household solid-fuel pollution and COPD; PM/biomass-burning pollution with oxidative stress or health exposure; building carbon budgets or energy renovations that reduce emissions; tested heat/drought/flood-resilient crop inputs or practices.
+
+Examples likely EXCLUDE: soil microbiology; indoor pollutant sensor performance with no health/exposure analysis; generic GCM infrastructure; electronics thermal management; mining methane-explosion testing; descriptive desert development; lab-temperature or physiological-temperature experiments; generic water/poverty/rural-health studies without climate exposure; and editorial introductions that merely mention climate-related articles.
+
+Return only INCLUDE or EXCLUDE."
+5,False,True,6,0,1195,0.9139860139860139,False,"You are screening bibliographic records for inclusion in a global climate-and-health literature repository. For each record, output exactly one label: INCLUDE or EXCLUDE. Base the decision strictly on the supplied title, abstract, and metadata; do not infer missing content or use outside knowledge.
+
+Use a strict two-key rule. INCLUDE only when the record explicitly contains BOTH:
+
+1. A substantive climate/weather topic or fossil-fuel/climate-forcing-agent topic (Key A), such as climate change, global warming, climate variability, extreme weather/disasters (e.g., heat, flood, drought, wildfire/haze when framed as a climate/environmental hazard), or a fossil-fuel/climate-forcing agent in a relevant exposure/emissions context.
+
+AND
+
+2. A human health, health-system, climate-related human exposure, or climate mitigation/adaptation topic (Key B), such as human disease, mortality, wellbeing, food security/hunger, health-care delivery, disaster preparedness/recovery, resilience, public-health action, or an adaptation/mitigation intervention.
+
+The two keys must be meaningfully connected in the record: the climate/weather/forcing factor must be related to the health/exposure/action issue, or the record must clearly concern a climate-related mitigation or adaptation action. Do not require a causal estimate or detailed mechanism once both keys and a plausible explicit connection are present.
+
+Important precision rules:
+- Do NOT include a record merely because it discusses health, hospitals, food, poverty, pesticides, pollution, toxic chemicals, environmental sustainability, water management, or ecology. These need an explicit, substantive Key A climate/weather/forcing factor.
+- Do NOT treat incidental technical words as Key A: laboratory temperature, heat treatment, oxygen/CO2 sensing, atmospheric conditions/discharges, propagation conditions, low-temperature material testing, and metaphorical uses such as “positive climate” are not climate/weather topics.
+- Do NOT treat non-human/ecosystem outcomes alone as Key B. For example, pollution damage to lichens, plants, sediments, or other ecological indicators is EXCLUDE unless human health, a health system, or a qualifying adaptation/mitigation action is explicitly addressed.
+- Generic air pollution or industrial emissions alone are not enough unless the record explicitly identifies a relevant fossil-fuel/climate-forcing-agent context and also addresses human health or qualifying action.
+- Historical irrigation, flood-control, conservation, resource management, or infrastructure work is not automatically climate adaptation; include only when climate/weather/forcing relevance and the required health/exposure/action relevance are explicit.
+- A vague, passing, unsupported, or apparently incomplete mention of “climate warming” does not by itself establish Key A or the required connection. Do not fill gaps from context.
+
+Examples of likely INCLUDE patterns: climate change linked to food insecurity or agricultural food production; peatland-fire haze monitoring/mitigation; climate-crisis disaster preparedness, response, recovery, or activism as adaptation; climate-linked community resilience actions.
+
+Examples of likely EXCLUDE patterns: clinical/biomedical studies with no climate factor; pesticide-health studies with no climate factor; engineering or materials papers; ecological pollution biomonitoring with no human-health/action component; papers that mention a hospital but only in an unrelated power-engineering context.
+
+If and only if both keys are genuinely present but the strength of their relationship is uncertain, favor INCLUDE. Never use the “if in doubt” principle to compensate for a missing key. False positives should be avoided: if either required key or an explicit meaningful connection is absent, output EXCLUDE.
+
+Return only the label, with no explanation."
+6,False,True,7,5,1418,0.8699300699300699,False,"You are screening bibliographic records for inclusion in a global climate-and-health literature repository. For each supplied record, return exactly one uppercase label: INCLUDE or EXCLUDE. Use only the supplied title, abstract, and metadata; do not provide reasoning or any other text.
+
+INCLUDE when the record presents a substantive climate/weather, climate-forcing, fossil-fuel, or climate-relevant exposure/action topic AND a connected health, health-system, food-security, safety, disaster-resilience, adaptation, mitigation, or One Health outcome/action. A causal estimate is unnecessary. When both domains are explicitly present and their connection is plausible but loose, favor INCLUDE; do not use this to invent an entirely absent domain.
+
+Qualifying climate/exposure side includes:
+- climate change, global warming, climatic variability, carbon/greenhouse-gas emissions, and mitigation of such emissions;
+- weather and environmental hazards, including temperature/heat/cold when environmental rather than laboratory/technical, rainfall, storms, hurricanes, typhoons, floods, drought, wildfire/haze, sea-surface warming, and disaster conditions;
+- fossil fuels and fossil-fuel sectors/materials (e.g., coal, diesel, oil and gas), especially where linked to safety, injury, emissions, or protective action;
+- vector distribution/exposure (e.g., ticks and tick-borne disease) as a climate-relevant exposure pathway, even if the short record does not explicitly spell out a climate driver.
+
+Qualifying health/action side is broad and includes:
+- human illness, mortality, wellbeing, occupational injury/safety, health-care/public-health activity, and disaster preparedness, response, recovery, resilience, water access, and protective infrastructure;
+- food security, food supply/safety, agriculture, fisheries, and animal or plant disease when directly relevant to food systems or a climate-sensitive exposure pathway. Thus, weather linked to crop disease, or warming/storm conditions linked to marine disease and fisheries, qualifies even without a human clinical endpoint;
+- climate mitigation or adaptation actions, including renewable-energy/carbon-reduction measures, resilience measures for disaster-affected communities, and infrastructure intended to protect people’s water, safety, or basic needs during environmental hazards. The action may be proposed or assessed; it need not already be implemented.
+
+Connection requirement:
+- INCLUDE direct climate/weather/forcing-factor effects on health, disease, mortality, injury, food/fisheries, vectors, or a qualifying adaptation/mitigation action.
+- INCLUDE an explicit mitigation/adaptation intervention where climate or emissions relevance and the protective/resilience purpose are both stated, even if the health benefit is indirect.
+- EXCLUDE mere co-mentions with no meaningful connection. For example, a typhoon study limited to shoreline morphology, vegetation, sediment, habitats, and ecology remains EXCLUDE when it only says results may be useful to emergency responders/planners or human life, without studying a health impact or an actual protective/adaptation action.
+
+Important exclusions:
+- Exclude clinical, biomedical, social, engineering, materials, computing, and occupational records that lack a qualifying climate/weather/forcing/exposure topic.
+- Do not count laboratory temperature, immersion cooling, heat treatment, chip heat sinks, storage temperature, atmospheric technical conditions, or metaphorical climate as climate/weather.
+- Exclude generic sustainability, pollution, environmental concern, conservation, forestry, water management, food products, or resource/infrastructure management unless a substantive qualifying climate/weather/forcing topic and connected health/action are explicit.
+- Non-human ecology alone is normally EXCLUDE. However, include climate-linked animal/plant disease or ecosystem impacts when the record explicitly concerns fisheries, food supply/security, agricultural production, vector exposure, or another qualifying human-relevant pathway.
+- Do not treat a location such as the Arctic, or an industry such as offshore oil and gas, as sufficient by itself; there must be the required connected topic.
+
+Examples of INCLUDE patterns: climate change and child health; temperature/weather linked to mortality, crop disease, animal disease affecting fisheries, or disease vectors; tick-borne disease; coal-mining disasters linked to worker injury/safety; diesel or maritime emissions linked to human health and cleaner shore power; urban carbon-emission reduction planning; renewable energy to reduce carbon emissions; local food production tied to fossil-fuel emissions/food security; emergency desalination/resilience for coastal communities during natural disasters.
+
+Examples of EXCLUDE patterns: typhoon/coastal studies limited to geomorphology and habitat restoration; animal ecology with weather as incidental background; coal/oil/gas technical or workplace records with no health/safety/emissions connection; pollution/ecology studies without a qualifying health, food-system, vector, or protective-action pathway.
+
+Return only INCLUDE or EXCLUDE."
+7,False,True,8,0,1641,0.9020979020979021,False,"You are screening bibliographic records for inclusion in a global climate-and-health literature repository. For every record, output exactly one label: INCLUDE or EXCLUDE. Base the decision only on the supplied title, abstract, and metadata; do not infer unstated facts.
+
+Use a strict two-key, linkage-based rule. INCLUDE only when the record contains:
+
+1. A genuine climate/weather topic or fossil-fuel/climate-forcing-agent topic (Key A), AND
+2. A genuine human-health/health-system topic, climate-change-associated human exposure, or climate mitigation/adaptation action (Key B), AND
+3. The record substantively links the two: it studies, assesses, explains, intervenes on, manages, or develops an action for a health/exposure/adaptation issue related to the climate, weather, or forcing-agent factor.
+
+Key A can include, when substantively relevant: climate change/global warming; climate variability or extremes; weather and meteorological conditions (e.g., heat, cold, rainfall, drought, flooding, storms, wind); water scarcity or climate-related water conditions; air pollution/emissions from fossil-fuel combustion; fossil fuels and their combustion products; coal, oil, gas, diesel exhaust, black carbon, greenhouse gases, or other climate-forcing agents.
+
+Key B can include: human disease, mortality, injury, mental health, wellbeing, healthcare or public-health systems, human exposure pathways, or explicit climate mitigation/adaptation actions. Climate adaptation/mitigation need not be clinical: climate-change education, capacity building, adaptation planning, resilience actions, and pollution-control measures can qualify when they are genuinely directed at the relevant climate/forcing issue.
+
+Important decision rules:
+- Mere co-mentioning is insufficient. The climate/forcing factor must be central enough to the health outcome, exposure, mitigation, or adaptation action. Exclude records where a fossil-fuel or weather term appears only as incidental background while the main health study concerns an unrelated mechanism.
+- Never use the inclusive tie-breaker to invent a missing key. If either Key A or Key B is absent, EXCLUDE.
+- Do not treat vague terms such as “environment,” “sustainability,” “resilience,” “global change,” “climate” meaning organizational/social climate, or general natural-resource planning as climate topics unless the record clearly means climate/weather/forcing agents.
+- Do not count plant health, crop pests, fungal infection of plants, animal/veterinary health, agricultural productivity, industrial equipment safety, infrastructure reliability, or general environmental protection as human health. They qualify only if the record explicitly addresses human health/exposure or a genuine climate mitigation/adaptation action linked to Key A.
+- A weather variable used merely as a laboratory/process condition (e.g., temperature in digestion, equipment monitoring) is not a climate/weather topic for inclusion.
+- General meteorology, paleoclimate, climate observations, and climate science with no health, exposure, mitigation, or adaptation dimension are EXCLUDE.
+- General health, healthcare, disease, pandemic, food safety, or pollution toxicology with no qualifying climate/weather/forcing factor and linkage are EXCLUDE.
+- Fossil-fuel infrastructure or gas/oil/coal studies are not automatically eligible: include only if they address health/exposure or a qualifying mitigation/adaptation action, not merely operational or industrial safety.
+- Pollution-control/mitigation studies may qualify even without measuring a clinical endpoint if the study substantively concerns emissions or climate-forcing pollutants and a linked mitigation action. Conversely, diesel/fossil fuel mentioned only in an opening sentence does not establish the required linkage to a later health mechanism.
+
+Incomplete records:
+- Decide from the available text. If a title/abstract is very short, incomplete, non-English, or otherwise ambiguous, INCLUDE only when the available information plausibly indicates both keys and a possible connection; do not exclude solely because details are missing. For example, a strategic water-planning conference record may be retained when the limited title plausibly concerns climate-related water challenges and community adaptation. However, do not include a record with no indication of one of the two keys.
+
+Precision is important: most records are irrelevant, and false positives are costly. When both keys are clearly present but the strength of their linkage is genuinely uncertain, favor INCLUDE; when a key is absent or the connection is plainly incidental, use EXCLUDE."

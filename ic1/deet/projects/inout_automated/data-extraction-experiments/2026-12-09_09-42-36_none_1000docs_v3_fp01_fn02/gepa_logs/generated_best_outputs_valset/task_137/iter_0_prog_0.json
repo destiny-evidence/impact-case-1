@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "'**Classifying climate-related topics**\\n\\nI need to determine if we\u2019re discussing climate/weather or fossil fuel climate forcing. It seems the record focuses on indoor ventilation, thermal fields, and air quality. While it does touch on climate and weather, the context suggests it\u2019s more about HVAC thermal conditions rather than broader climate issues. So, I think I\u2019ll exclude this from consideration and categorize it as a false boolean. That simplifies things a bit!'"
+}

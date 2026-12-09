@@ -1,0 +1,7 @@
+folder,legend label,stage,documents,precision,recall,F1,F2
+prompt_eval_20261209_131519_cand12_2026-12-09_10-25-37,"N, 350 train examples, cand 12
+metric_v3.metric, 2026-12-09_10-25-37",development,1000,0.7128,0.5537,0.6233,0.5796
+prompt_eval_20261209_131449_cand11_2026-12-09_10-27-13,"N, 350 train examples, cand 11
+metric_v3.metric_fp01_fn02, 2026-12-09_10-27-13",development,1000,0.6940,0.7623,0.7266,0.7476
+prompt_eval_20261209_164241_cand8_2026-12-09_10-25-37,"N, 350 train examples, cand 8
+metric_v3.metric, 2026-12-09_10-25-37",development,1000,0.6797,0.6960,0.6877,0.6927

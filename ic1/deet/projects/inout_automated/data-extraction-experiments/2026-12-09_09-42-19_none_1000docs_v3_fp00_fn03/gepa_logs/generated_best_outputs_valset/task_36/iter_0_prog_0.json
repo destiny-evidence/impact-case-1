@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "\"**Classifying climate topics**\\n\\nI need to classify whether the focus is on climate/weather or fossil fuel/climate forcing agents. Oil exposure falls under fossil fuel agents, right? But the mention of bacterial community adaptation in response to oil exposure doesn't relate to health or systemic problems. Those would involve solutions, interventions, or outcomes like mitigation and adaptation actions. Since bacterial communities are environmental factors, I should exclude them from health considerations entirely.\""
+}

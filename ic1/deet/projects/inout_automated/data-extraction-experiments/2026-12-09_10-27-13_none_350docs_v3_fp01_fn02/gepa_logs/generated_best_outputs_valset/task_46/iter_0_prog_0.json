@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "'**Classifying pollutants**\\n\\nI need to classify whether the topic relates to climate/weather or fossil fuel/climate-forcing agents. Secondhand smoke is an indoor air pollutant, but it doesn\u2019t fit as a fossil fuel-related climate-forcing agent. I have to distinguish between climate topics focusing on climate change and the fossil fuel agents. Since secondhand smoke is tobacco-related and not from fossil fuels, I should exclude it and focus only on boolean tags for classification.'"
+}

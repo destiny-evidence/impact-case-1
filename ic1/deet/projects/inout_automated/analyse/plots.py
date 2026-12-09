@@ -1,12 +1,41 @@
 """Plots of GEPA progress. Each function takes a `GepaRun` and returns a matplotlib Figure."""
 
+import json
+import re
+
 import matplotlib.pyplot as plt
 import numpy as np
+import yaml
 from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.figure import Figure
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 from ic1.deet.projects.inout_automated.analyse.load import GepaRun, candidate_confusion, gold_decisions, oracle_scores
+
+DEFAULT_INCLUDE_RATIO = 0.5  # used when optimisation_config.yaml does not give include_ratio
+EXPERIMENT_TIMESTAMP = re.compile(r'^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}')
+
+
+def run_header(run: GepaRun) -> str:
+    """
+    One line for the top of a figure: experiment folder timestamp, balancing strategy with its ratio, and candidate prompt ID.
+
+    The strategy and ratio come from the run's optimisation_config.yaml (ratio r=0.5 if not given; no ratio for strategy none). The candidate is the
+    one the run selected (``best_idx`` in optimisation_report.json), or the best on the valset if the report is missing.
+    """
+    config = yaml.safe_load((run.run_dir / 'optimisation_config.yaml').read_text(encoding='utf-8'))
+    strategy = config.get('balancing_strategy') or 'none'
+    ratio = config.get('include_ratio')
+    ratio = DEFAULT_INCLUDE_RATIO if ratio is None else float(ratio)
+    match = EXPERIMENT_TIMESTAMP.match(run.run_dir.name)
+    timestamp = match.group(0) if match else run.run_dir.name
+    report = run.run_dir / 'optimisation_report.json'
+    if report.exists():
+        candidate = json.loads(report.read_text(encoding='utf-8'))['best_idx']
+    else:
+        candidate = max(range(run.n_candidates), key=run.aggregate.__getitem__)
+    balancing = strategy if strategy == 'none' else f'{strategy} (r={ratio:g})'
+    return f'experiment {timestamp}  |  balancing {balancing}  |  best metric score: candidate {candidate}'
 
 
 def plot_progress(run: GepaRun) -> Figure:
@@ -190,7 +219,9 @@ def plot_precision_recall(run: GepaRun) -> Figure:
         title += f'\n(not plotted, undefined precision or recall: {skipped})'
     ax.set_title(title)
     ax.legend(loc='lower left', fontsize=8)
-    fig.tight_layout()
+    # Run header at the top of the figure, in the same font size as the iso-line labels (fontsize=7).
+    fig.text(0.01, 0.995, run_header(run), ha='left', va='top', fontsize=7, color='dimgrey')
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     return fig
 
 

@@ -1,0 +1,4 @@
+{
+    "include": false,
+    "reasoning": "'**Clarifying topic classification**\\n\\nI need to classify whether this is a climate/weather topic or related to fossil fuels. Solid waste and environmental pollution might not be directly about climate. When considering mitigation, they discuss mitigating waste problems and recycling, but not climate change mitigation specifically. The rule calls for climate or FFCFA and health/system exposure actions. So, if waste reduction is considered mitigation, it likely falls under climate-related mitigation only, suggesting we should exclude it from this topic.'"
+}
