@@ -5,6 +5,7 @@ from pathlib import Path
 from enum import Enum
 from typing import TYPE_CHECKING
 from dataclasses import dataclass
+from destiny_sdk.client import _ENV_TYPE
 
 if TYPE_CHECKING:
     from nacsos_data.util.conf import DatabaseConfig
@@ -18,7 +19,7 @@ else:
             pass
 
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import SettingsConfigDict, BaseSettings
 
 from ic1.core.ids import (
@@ -65,9 +66,15 @@ class Config(BaseSettings):
     SENSITIVE_ROOT: Path = Path('data/private/exports')  # gitignored; never committed
     CROWD_ROOT: Path = Path('data/private/crowd')  # gitignored; crowd platform exports and derived training items
     SHAREABLE_ROOT: Path = Path('data/exports')  # git-tracked; Frictionless-described
+    ODS_ROOT: Path = Path('data/ods')  # gitignored; never committed // ODS download of IC1 map data
     PSEUDONYM_MAP: Path = Field(default_factory=lambda data: data['SENSITIVE_ROOT'] / 'coder_pseudonyms.json')  # gitignored; sensitive, stable
     LOGGING_DIR: Path = Path('data/logs')
     OFFLINE_MODELS_DIR: Path = Path('data/.cache/models')
+
+    # Configuration of ODS client
+    DESTINY_ENV: _ENV_TYPE = 'staging'
+    DESTINY_CLIENT_ID: str | None = None
+    DESTINY_CLIENT_SECRET: SecretStr | None = None
 
 
 settings = Config()
