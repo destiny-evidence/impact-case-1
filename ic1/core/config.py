@@ -76,6 +76,17 @@ class Config(BaseSettings):
     DESTINY_CLIENT_ID: str | None = None
     DESTINY_CLIENT_SECRET: SecretStr | None = None
 
+    # Auth token for OpenAlex API
+    OPENALEX_AUTH_TOKEN: str | None = None
+
+    @property
+    def ods_export_target(self) -> Path:
+        return self.ODS_ROOT / 'export.jsonl'
+
+    @property
+    def ods_export_sqlite(self) -> Path:
+        return self.ODS_ROOT / 'dataset.sqlite'
+
 
 settings = Config()
 

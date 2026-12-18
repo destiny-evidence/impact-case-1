@@ -1,4 +1,5 @@
 import hashlib
+import logging
 from datetime import datetime
 from enum import Enum
 from json import JSONEncoder
@@ -95,3 +96,17 @@ class DictLikeEncoder(JSONEncoder):
             return o.item()
 
         return JSONEncoder.default(self, o)
+
+
+def get_logger(
+    name: str,
+    loglevel: str | int | None = None,
+) -> logging.Logger:
+
+    logging.basicConfig(format='%(asctime)s [%(levelname)s] %(name)s: %(message)s', level=loglevel)
+    logging.getLogger('filelock').setLevel(logging.WARNING)
+    logging.getLogger('httpx2').setLevel(logging.WARNING)
+    logging.getLogger('httpcore2').setLevel(logging.WARNING)
+    logging.getLogger('httpx').setLevel(logging.WARNING)
+    logging.getLogger('httpcore').setLevel(logging.WARNING)
+    return logging.getLogger(name)

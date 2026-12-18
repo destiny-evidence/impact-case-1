@@ -53,6 +53,7 @@ destiny-deet = { git = "https://github.com/destiny-evidence/data-extraction-eval
 
 [project.scripts]
 ic1 = "ic1:main"
+ods = "ic1.ods_export:main"
 
 [tool.uv.workspace]
 members = [
