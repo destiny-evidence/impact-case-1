@@ -78,7 +78,7 @@ def run_topdown(scheme_query: str, config_path: Path, n_samples: int) -> pd.Data
 
     extractor = TopDownLLMExtractor(config=config)
     _orig_load = extractor.load_schemes
-    extractor.load_schemes = lambda: [s for s in _orig_load() if scheme_query.lower() in s.title.lower()]  # type: ignore  # instance-attr monkeypatch, not called with self
+    extractor.load_schemes = lambda: [s for s in _orig_load() if scheme_query.lower() in s.title.lower()]  # instance-attr monkeypatch, not called with self
     schemes = extractor.load_schemes()
     if not schemes:
         raise SystemExit(f"No scheme matching '{scheme_query}'")

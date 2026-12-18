@@ -13,6 +13,9 @@ deet.log
 *.slurm
 data/models/**/weights
 data/.cache
+data/ods
+.data
+*.tar.gz
 __marimo__
 **/llm_annotations.json
 docs/_build/
