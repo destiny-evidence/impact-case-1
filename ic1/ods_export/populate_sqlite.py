@@ -1,7 +1,7 @@
 import re
 import sqlite3
 from pathlib import Path
-from typing import Generator
+from typing import Generator, cast
 
 import typer
 from tqdm import tqdm
@@ -42,7 +42,7 @@ def prepare_locations(reference: Reference) -> Generator[Location]:
         if not isinstance(investigation, dict):
             continue
 
-        for place in investigation.get('mentionedPlace') or []:
+        for place in cast(list[str] | None, investigation.get('mentionedPlace')) or []:
             if not isinstance(place, dict):
                 continue
             coded_value = place.get('codedValue') or {}
@@ -57,13 +57,13 @@ def prepare_locations(reference: Reference) -> Generator[Location]:
                 geonames_id=int(geonames_id) if geonames_id.isdigit() else None,
                 lat=float(lat) if isinstance(lat, (int, float)) else None,
                 lon=float(lon) if isinstance(lon, (int, float)) else None,
-                iso2=coded_value.get('countryCode'),
+                iso2=cast(str | None, coded_value.get('countryCode')),
                 feature_code=_strip_id_scheme(coded_value.get('featureCode')),
                 feature_class=_strip_id_scheme(coded_value.get('featureClass')),
-                name=coded_value.get('gn:name'),
-                search=place.get('mentionText'),
-                start_char=place.get('startChar'),
-                end_char=place.get('endChar'),
+                name=cast(str | None, coded_value.get('gn:name')),
+                search=cast(str | None, place.get('mentionText')),
+                start_char=cast(int | None, place.get('startChar')),
+                end_char=cast(int | None, place.get('endChar')),
             )
 
 
@@ -110,7 +110,7 @@ def prepare_annotations(reference: Reference) -> list[str]:
         if not isinstance(investigation, dict):
             continue
 
-        for concept_url in investigation.get('hasAppliedConcept') or []:
+        for concept_url in cast(list[str] | None, investigation.get('hasAppliedConcept')) or []:
             if not isinstance(concept_url, str):
                 continue
             concept_id = concept_url.rstrip('/').split('/')[-1]
@@ -122,16 +122,13 @@ def prepare_annotations(reference: Reference) -> list[str]:
 def populate_database(
     conf: Path | None = typer.Option(
         None,
-        help='Path to the environment config file loaded via pydantic-settings.'
-        'Falls back to the CONF_FILE variable or .conf/secret.env.',
+        help='Path to the environment config file loaded via pydantic-settings.Falls back to the CONF_FILE variable or .conf/secret.env.',
     ),
     source: Path | None = typer.Option(
         None,
         help='Path to the JSONL reference export to load. Defaults to ODS_ROOT/export.jsonl.',
     ),
-    target: Path | None = typer.Option(
-        None, help='Path of the SQLite database to populate. Defaults to ODS_ROOT/dataset.sqlite.'
-    ),
+    target: Path | None = typer.Option(None, help='Path of the SQLite database to populate. Defaults to ODS_ROOT/dataset.sqlite.'),
 ) -> None:
     settings = Config(_env_file=conf)
 

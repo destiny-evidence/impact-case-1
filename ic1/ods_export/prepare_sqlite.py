@@ -174,13 +174,10 @@ def initialise_database(
         )
 
         # create table "countries"; one row per country from load_country_infos(), keyed by iso2
-        countries = load_country_infos().fillna(
-            {'iso2': '', 'Continent (Code)': ''}
-        )  # NULLs in a primary key never collide, empty strings do
+        countries = load_country_infos().fillna({'iso2': '', 'Continent (Code)': ''})  # NULLs in a primary key never collide, empty strings do
         quoted_columns = ', '.join(f'"{column}"' for column in countries.columns)
         country_columns = ',\n                '.join(
-            f'"{column}" {"INTEGER" if column in {"iso_num", "Population (Lancet, 2025)"} else "TEXT"}'
-            for column in countries.columns
+            f'"{column}" {"INTEGER" if column in {"iso_num", "Population (Lancet, 2025)"} else "TEXT"}' for column in countries.columns
         )
         cursor.execute(
             f"""

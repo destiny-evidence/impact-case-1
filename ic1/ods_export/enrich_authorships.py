@@ -63,12 +63,9 @@ def fetch_authorships(client: httpx2.Client, oa_ids: list[str], refs_by_oa: dict
 def enrich_authorships(
     conf: Path | None = typer.Option(
         None,
-        help='Path to the environment config file loaded via pydantic-settings.'
-        'Falls back to the CONF_FILE variable or .conf/secret.env.',
+        help='Path to the environment config file loaded via pydantic-settings.Falls back to the CONF_FILE variable or .conf/secret.env.',
     ),
-    database: Path | None = typer.Option(
-        None, help='Path of the SQLite database to enrich. Defaults to ODS_ROOT/dataset.sqlite (data/ods/dataset.sqlite).'
-    ),
+    database: Path | None = typer.Option(None, help='Path of the SQLite database to enrich. Defaults to ODS_ROOT/dataset.sqlite (data/ods/dataset.sqlite).'),
 ) -> None:
     settings = Config(_env_file=conf)
 
